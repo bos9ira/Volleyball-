@@ -722,7 +722,7 @@ function renderPlayers(){
  const query=$("searchPlayers").value.trim().toLowerCase();
 
  const sorted=data.players.map((p,i)=>({...p,_i:i}))
-  .sort((a,b)=>Number(avg(b))-Number(avg(a)));
+  .sort((a,b)=>isAdmin?Number(avg(b))-Number(avg(a)):String(a.name).localeCompare(String(b.name),"ru"));
 
  const filtered=sorted.filter(p=>String(p.name||"").toLowerCase().includes(query));
 
@@ -749,20 +749,20 @@ function renderPlayers(){
         ${esc(p.name)} ${genderHTML(p.gender)}
         ${p.setter?'<span class="setter-badge">СВЯЗУЮЩИЙ</span>':""}
        </div>
-       <div class="player-rank">Место в рейтинге: #${index+1}</div>
+       ${isAdmin?`<div class="player-rank">Место в рейтинге: #${index+1}</div>`:""}
       </div>
      </div>
-     <div class="rating" style="color:${ratingColor(Number(avg(p)))}">${avg(p)}</div>
+     ${isAdmin?`<div class="rating" style="color:${ratingColor(Number(avg(p)))}">${avg(p)}</div>`:""}
     </div>
 
-    ${skills.map(([label,key])=>`
+    ${isAdmin?skills.map(([label,key])=>`
      <div class="skill">
       <div class="skill-row">
        <span>${label}</span><strong>${Number(p[key])}/10</strong>
       </div>
       <div class="track"><div class="fill" style="width:${Number(p[key])*10}%"></div></div>
      </div>
-    `).join("")}
+    `).join(""):""}
 
     <div class="player-stats">
      <div class="player-stat"><strong>${stats.played}</strong><span>МАТЧЕЙ</span></div>
@@ -957,7 +957,7 @@ function renderTeamBoard(){
  const board=$("teamBoard");
  const openButton=$("openShareBoard");
 
- if(!generatedTeams){
+ if(!isAdmin||!generatedTeams){
   board.innerHTML='<div class="empty">Сначала отметь присутствующих игроков и нажми «Сформировать команды».</div>';
   openButton.classList.add("hidden");
   return;
@@ -1456,11 +1456,16 @@ function render(){
   :"Статистика открыта для просмотра всем участникам.";
 }
 
+let loadVersion=0;
+
 async function load(){
+ const version=++loadVersion;
+ const adminAtStart=isAdmin;
  status("Загружаем данные...");
 
- const {data:row,error}=await db.from("team_state")
+ const {data:row,error}=await db.from(adminAtStart?"team_state":"volleyball_guest_state")
   .select("payload").eq("id",1).maybeSingle();
+ if(version!==loadVersion||adminAtStart!==isAdmin)return;
 
  if(error){
   status("Ошибка загрузки: "+error.message);
@@ -1720,11 +1725,16 @@ $("submitLogin").onclick=async()=>{
 };
 
 $("logoutButton").onclick=async()=>{
- await db.auth.signOut();
  isAdmin=false;
+ ++loadVersion;
+ data={players:[],matches:[]};
  generatedTeams=null;
+ closeShareBoard();
+ $("shareBoardContent").innerHTML="";
+ renderTeamBoard();
  render();
- status("Вы вышли из режима администратора.");
+ await db.auth.signOut();
+ await load();
 };
 
 /* ПОИСК ИГРОКОВ */
@@ -1928,6 +1938,7 @@ $("attendanceOptions").addEventListener("change",()=>{
 /* АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ КОМАНД */
 
 $("autoTeams").onclick=()=>{
+ if(!isAdmin)return;
  const indexes=getCheckedIndexes(".attendance-check");
 
  if(indexes.length<2){
