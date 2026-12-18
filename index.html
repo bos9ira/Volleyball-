@@ -392,6 +392,7 @@ body.share-board-open{overflow:hidden}
     <input id="newAttack" type="number" min="0" max="10" value="5" placeholder="Нападение">
     <input id="newReceive" type="number" min="0" max="10" value="5" placeholder="Приём">
     <input id="newServe" type="number" min="0" max="10" value="5" placeholder="Подача">
+    <input id="newPickup" type="number" min="0" max="10" value="5" placeholder="Подбор" aria-label="Подбор">
     <button id="addPlayer">Добавить</button>
    </div>
   </div>
@@ -426,7 +427,7 @@ body.share-board-open{overflow:hidden}
    </div>
 
    <div class="form-hint">
-    Отметь всех присутствующих и нажми «Сформировать команды». Алгоритм постарается равномерно распределить девушек и связующих, а затем сбалансирует общий рейтинг, нападение, приём и подачу.
+    Отметь всех присутствующих и нажми «Сформировать команды». Алгоритм постарается равномерно распределить девушек и связующих, а затем сбалансирует общий рейтинг, нападение, приём, подачу и подбор.
    </div>
 
    <div id="teamBoard">
@@ -561,8 +562,13 @@ function esc(v){
  }[c]));
 }
 
+function playerAverage(p){
+ const core=Number(p.attack)+Number(p.receive)+Number(p.serve);
+ return p.pickup==null ? core/3 : (core+Number(p.pickup))/4;
+}
+
 function avg(p){
- return ((Number(p.attack)+Number(p.receive)+Number(p.serve))/3).toFixed(1);
+ return playerAverage(p).toFixed(1);
 }
 
 function ratingColor(n){
@@ -571,7 +577,7 @@ function ratingColor(n){
 
 function validRating(v){
  const n=Number(v);
- return Number.isInteger(n)&&n>=0&&n<=10;
+ return String(v??"").trim()!==""&&Number.isInteger(n)&&n>=0&&n<=10;
 }
 
 function normalizeName(name){
@@ -734,7 +740,7 @@ function renderPlayers(){
  grid.innerHTML=filtered.map((p,index)=>{
   const i=p._i;
   const skills=[
-   ["Нападение","attack"],["Приём","receive"],["Подача","serve"]
+   ["Нападение","attack"],["Приём","receive"],["Подача","serve"],["Подбор","pickup"]
   ];
   const stats=playerStats(p.name);
   const attendance=attendanceStats(p.name);
@@ -946,6 +952,7 @@ function getTeamMetrics(indexes){
   attack:sum("attack"),
   receive:sum("receive"),
   serve:sum("serve"),
+  pickup:sum("pickup"),
   girls:players.filter(p=>p.gender==="Ж").length,
   setters:players.filter(p=>p.setter===true).length
  };
@@ -986,7 +993,7 @@ function renderTeamBoard(){
          ${p.setter?'<span class="setter-badge">СВЯЗУЮЩИЙ</span>':""}
         </div>
         <div class="team-board-player-info">
-         Атака ${Number(p.attack)} · Приём ${Number(p.receive)} · Подача ${Number(p.serve)}
+         Атака ${Number(p.attack)} · Приём ${Number(p.receive)} · Подача ${Number(p.serve)} · Подбор ${p.pickup??"—"}
         </div>
        </div>
        <div class="team-board-player-rating">${avg(p)}</div>
@@ -1012,6 +1019,10 @@ function renderTeamBoard(){
       <span>ПОДАЧА</span>
      </div>
      <div class="team-metric">
+      <strong>${team.pickup}</strong>
+      <span>ПОДБОР</span>
+     </div>
+     <div class="team-metric">
       <strong>${team.girls}</strong>
       <span>ДЕВУШЕК</span>
      </div>
@@ -1028,6 +1039,7 @@ function renderTeamBoard(){
  const attackDifference=Math.abs(red.attack-blue.attack);
  const receiveDifference=Math.abs(red.receive-blue.receive);
  const serveDifference=Math.abs(red.serve-blue.serve);
+ const pickupDifference=Math.abs(red.pickup-blue.pickup);
  const girlDifference=Math.abs(red.girls-blue.girls);
  const setterDifference=Math.abs(red.setters-blue.setters);
 
@@ -1068,6 +1080,10 @@ function renderTeamBoard(){
     <div class="team-balance-item">
      <strong>${serveDifference}</strong>
      <span>РАЗНИЦА ПОДАЧИ</span>
+    </div>
+    <div class="team-balance-item">
+     <strong>${pickupDifference}</strong>
+     <span>РАЗНИЦА ПОДБОРА</span>
     </div>
    </div>
    <div class="team-balance-note">${balanceText} Распределение сохранится при записи матча в историю.</div>
@@ -1553,7 +1569,7 @@ function getCheckedIndexes(selector){
  * ОЦЕНКА БАЛАНСА КОМАНД
  *
  * Разница по девушкам и связующим имеет высокий приоритет.
- * Затем учитываются общий рейтинг и три игровых навыка.
+ * Затем учитываются общий рейтинг и четыре игровых навыка.
  */
 
 function teamBalanceScore(redIndexes,blueIndexes){
@@ -1562,8 +1578,7 @@ function teamBalanceScore(redIndexes,blueIndexes){
 
  const sum=(arr,key)=>arr.reduce((s,p)=>s+Number(p[key]||0),0);
 
- const overall=arr=>arr.reduce((s,p)=>s+
-  (Number(p.attack||0)+Number(p.receive||0)+Number(p.serve||0))/3,0);
+ const overall=arr=>arr.reduce((s,p)=>s+playerAverage(p),0);
 
  const countGirls=arr=>arr.filter(p=>p.gender==="Ж").length;
  const countSetters=arr=>arr.filter(p=>p.setter===true).length;
@@ -1577,7 +1592,8 @@ function teamBalanceScore(redIndexes,blueIndexes){
   Math.abs(overall(red)-overall(blue))*10+
   Math.abs(sum(red,"attack")-sum(blue,"attack"))+
   Math.abs(sum(red,"receive")-sum(blue,"receive"))+
-  Math.abs(sum(red,"serve")-sum(blue,"serve"));
+  Math.abs(sum(red,"serve")-sum(blue,"serve"))+
+  Math.abs(sum(red,"pickup")-sum(blue,"pickup"));
 
  return categoryPenalty+skillDifference;
 }
@@ -1853,6 +1869,7 @@ $("playerGrid").addEventListener("change",async e=>{
 
  const i=Number(el.dataset.player);
  const field=el.dataset.field;
+ if(!isAdmin||!["attack","receive","serve","pickup"].includes(field)||!data.players[i])return;
 
  if(!validRating(el.value)){
   alert("Оценка должна быть целым числом от 0 до 10.");
@@ -1901,7 +1918,7 @@ $("addPlayer").onclick=async()=>{
   return;
  }
 
- const fields=["newAttack","newReceive","newServe"];
+ const fields=["newAttack","newReceive","newServe","newPickup"];
  const values=fields.map(id=>$(id).value);
 
  if(values.some(v=>!validRating(v))){
@@ -1915,7 +1932,8 @@ $("addPlayer").onclick=async()=>{
   setter,
   attack:Number(values[0]),
   receive:Number(values[1]),
-  serve:Number(values[2])
+  serve:Number(values[2]),
+  pickup:Number(values[3])
  });
 
  $("newName").value="";
