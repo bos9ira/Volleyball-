@@ -359,6 +359,17 @@ body{line-height:1.42}
 .net{height:10px;margin:0 -9px;background:repeating-linear-gradient(90deg,#173456 0 2px,white 2px 8px);border-block:3px solid #173456}
 @media(max-width:1000px){.top-inner{flex-wrap:wrap;gap:6px;padding-top:12px}.tabs{width:100%;order:3;min-height:48px}.tab{font-size:14px}main{margin:16px auto}}
 @media(max-width:520px){.field{padding:6px}.spot{padding:1px}.spot span{font-size:14px;padding:8px 1px}.net{margin:0 -4px}.brand{font-size:17px}.topbar{padding:0 12px}main{padding:0 12px}.player-grid{grid-template-columns:1fr}}
+
+.share-board{max-width:970px;background:white;padding:16px}
+.share-board-heading{margin:0;font-size:23px;letter-spacing:-.6px}
+.share-board-date{font-size:14px}
+.share-board-brand{display:none}
+#shareBoardContent canvas{display:block;width:100%;height:auto;border-radius:12px}
+.share-board-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.share-board-actions button{font-size:15px;min-height:43px}
+@media(max-width:650px){.share-board{padding:9px}.share-board-header{margin:4px 3px 10px}.share-board-heading{font-size:20px}.share-board-actions button{font-size:13px;padding:8px}.share-board-actions{gap:5px}}
+@media screen and (orientation:landscape) and (max-height:650px){.share-board{max-width:min(100%,160vh);padding:6px}.share-board-header{margin:0 0 4px}.share-board-header>div{display:flex;gap:14px;align-items:center}.share-board-heading{font-size:16px}.share-board-close{padding:4px 10px}#shareBoardContent canvas{max-height:calc(100dvh - 106px);object-fit:contain}.share-board-actions{margin-top:5px}.share-board-actions button{min-height:32px;padding:4px 12px}}
+@media print{body.share-board-open> :not(#shareBoardOverlay){display:none!important}.share-board{max-width:none}.share-board-actions{display:none!important}}
 </style>
 </head>
 
@@ -472,7 +483,7 @@ body{line-height:1.42}
    </div>
 
    <div class="form-actions">
-    <button id="openShareBoard" class="secondary hidden">📋 Открыть табло для скриншота</button>
+    <button id="openShareBoard" class="secondary hidden">Открыть расстановку</button>
      <button id="addMatch">Сохранить матч</button>
     </div>
 
@@ -562,7 +573,7 @@ body{line-height:1.42}
   <div class="share-board-header">
    <div>
     <div class="share-board-brand">VOLLEYBALL CLUB</div>
-    <div class="share-board-heading">СОСТАВЫ КОМАНД</div>
+    <div class="share-board-heading">Расстановка команд</div>
     <div class="share-board-date" id="shareBoardDate"></div>
    </div>
    <button id="closeShareBoard" class="share-board-close">✕</button>
@@ -571,7 +582,7 @@ body{line-height:1.42}
   <div id="shareBoardContent"></div>
 
   <div class="share-board-actions">
-   <button id="printShareBoard" class="secondary">🖨️ Печать / PDF</button>
+   <button id="saveCourt">Сохранить PNG</button><button id="printShareBoard" class="secondary">Печать / PDF</button>
    <button id="closeShareBoardBottom" class="secondary">Закрыть</button>
   </div>
  </div>
@@ -2326,20 +2337,117 @@ function courtOrder(indexes){
  for(const n of [3,0,2,5,4,1])if(!slots[n]&&rest.length)slots[n]=rest.shift()
  return {slots,rest}
 }
+function courtLabel(p){
+ const parts=q=>q.name.trim().split(/\s+/)
+ const [first,last]=parts(p)
+ const peers=data.players.filter(q=>samePlayer(parts(q)[0],first))
+ if(!last||peers.length<2)return first
+ let n=1
+ while(n<last.length&&peers.some(q=>q!==p&&samePlayer((parts(q)[1]||'').slice(0,n),last.slice(0,n))))n++
+ return first+' '+last.slice(0,n)+(n<last.length?'.':'')
+}
+function drawUniform(c,x,y,size,red){
+ c.save();c.translate(x,y);c.scale(size/100,size/100)
+ const dark=red?'#970f2b':'#10328e',base=red?'#e4243b':'#145ce6',light=red?'#ff5362':'#438dff'
+ function shape(d,fill,stroke,width=1){
+ const path=new Path2D(d);c.fillStyle=fill;c.fill(path)
+ if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke(path)}
+ }
+ const shirt='M-17 1 L-43 12 -58 38 -37 49 -30 38 -32 92 Q0 99 32 92 L30 38 37 49 58 38 43 12 17 1 Q0 9 -17 1Z'
+ c.shadowColor='#43291466';c.shadowBlur=10;c.shadowOffsetY=6
+ c.lineJoin='round';shape(shirt,base,'white',4)
+ c.shadowColor='transparent'
+ const fabric=c.createLinearGradient(-34,4,34,8)
+ ;[[0,dark],[.16,base],[.43,light],[.78,base],[1,dark]].forEach(([a,b])=>fabric.addColorStop(a,b))
+ shape(shirt,fabric)
+ for(const dir of [1,-1]){
+ c.save();c.scale(dir,1)
+ shape('M17 1L43 12 58 38 37 49 30 38 32 92 25 93 26 37 33 16Z',base)
+ shape('M19 2L43 12 46 18 21 8Z','#ffffffef')
+ shape('M56 34L58 38 37 49 35 45Z','white')
+ shape('M31 33L32 92 24 93 23 62Z',dark+'a6')
+ shape('M17 10L32 16 26 37Z','#ffffff18')
+ c.restore()
+ }
+ shape('M-17 1Q0 7 17 1Q14 15 0 20Q-14 15 -17 1Z','#fff')
+ shape('M-12 2Q0 7 12 2Q10 10 0 15Q-10 10 -12 2Z',dark)
+ shape('M9 26L19 26 19 34 14 38 9 34Z','#ffffffed')
+ shape('M-19 27L-10 27 -10 30 -19 30Z','#fff')
+ shape('M-30 85Q0 90 30 85L30 90Q0 95 -30 90Z',dark+'66')
+ c.restore()
+}
+function drawFormation(canvas,red,blue,compact){
+ const W=1000,H=compact?822:598,top=compact?95:72,margin=22,bottom=H-margin
+ const subs=[red,blue].map(t=>t.rest.map(courtLabel))
+ const extra=subs.some(a=>a.length)?(compact?96:70):0
+ canvas.width=W*2;canvas.height=(H+extra)*2
+ const c=canvas.getContext('2d');c.scale(2,2)
+ function rect(x,y,w,h,fill,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
+ function text(s,x,y,size,color,max=980){
+ c.font='700 '+size+'px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y,max)
+ }
+ rect(0,0,W,H+extra,'#10314a')
+ rect(0,top-margin,W,H-top+margin,'#128689')
+ for(const [i,t] of ['Красные','Синие'].entries()){
+ const x=250+i*500
+ rect(x-100,0,200,5,i?'#4795ff':'#ff5163',2)
+ text(t,x,(top-margin)/2+3,compact?39:28,'white')
+ }
+ const wood=c.createLinearGradient(0,top,0,bottom)
+ wood.addColorStop(0,'#ffdea5');wood.addColorStop(.52,'#ffce87');wood.addColorStop(1,'#f6ba72')
+ rect(margin,top,956,bottom-top,wood)
+ c.save();c.beginPath();c.rect(margin,top,956,bottom-top);c.clip()
+ for(let row=0;row<50;row++){
+ const y=top+row*18
+ for(let j=-1;j<5;j++){
+ const x=j*220+(row*79)%220
+ rect(x,y,219,17,(row+3*j)%3===0?'#b6641810':'#ffffff13')
+ rect(x,y,219,1,'#b1691920')
+ }
+ }
+ c.restore()
+ c.lineWidth=5;c.strokeStyle='white';c.strokeRect(margin,top,956,bottom-top)
+ for(let x of [341,659])rect(x-2,top,4,bottom-top,'#fff')
+ rect(493,top-12,14,bottom-top+24,'#f7fbff')
+ for(let y=top;y<bottom;y+=9)rect(494,y,12,2,'#17415a')
+ for(let x of [492,498,505])rect(x,top-12,3,bottom-top+24,'#163850')
+ for(let y of [top-10,bottom+10])rect(488,y-6,24,12,'#102b44',5)
+ function team(side,order,xs,isRed){
+ const rh=(bottom-top)/3
+ order.forEach((zone,n)=>{
+ const p=side.slots[zone];if(!p)return
+ const x=xs[n%2],y=top+(Math.floor(n/2)+.5)*rh
+ const size=compact?122:91
+ drawUniform(c,x,y-size*.5-(compact?25:17),size,isRed)
+ const label=courtLabel(p),font=compact?37:26
+ c.font='700 '+font+'px Arial,sans-serif'
+ const width=Math.min(226,c.measureText(label).width+22)
+ const yy=y+size*.5+(compact?6:5)
+ rect(x-width/2,yy-font*.66,width,font*1.32,'#fffdf7f5',9)
+ text(label,x,yy+1,font,'#122a47',width-12)
+ })
+ }
+ team(red,[4,3,5,2,0,1],[142,370],true)
+ team(blue,[1,0,2,5,3,4],[630,858],false)
+ if(extra)subs.forEach((list,i)=>{if(list.length){text('Замены',250+500*i,H+extra*.25,compact?25:19,'#c7e4f6');text(list.join(', '),250+i*500,H+extra*.68,compact?31:24,'white',466)}})
+}
 function renderShareBoard(){
  if(!generatedTeams||!isAdmin)return
- const all=[...generatedTeams.red,...generatedTeams.blue].map(i=>data.players[i])
- function name(p){
- if(!p)return ''
- const [first,last]=p.name.trim().split(/\s+/)
- if(!last||all.filter(q=>q.name.split(' ')[0]===first).length===1)return esc(first)
- return esc(all.some(q=>q!==p&&q.name.startsWith(first+' '+last[0]))?p.name:first+' '+last[0]+'.')
- }
  const red=courtOrder(generatedTeams.red),blue=courtOrder(generatedTeams.blue)
- function half(team,order,color){return '<div class="half '+color+'">'+order.map(i=>'<div class="spot">'+(team.slots[i]?'<span>'+name(team.slots[i])+'</span>':'')+'</div>').join('')+'</div>'}
- function bench(team,label){return team.rest.length?'<p>'+label+' · Замены: '+team.rest.map(name).join(', ')+'</p>':''}
- $('shareBoardContent').innerHTML='<div class="field"><b>Синие</b>'+half(blue,[0,5,4,1,2,3],'azure')+'<div class="net"></div>'+half(red,[3,2,1,4,5,0],'coral')+'<b>Красные</b></div>'+bench(blue,'Синие')+bench(red,'Красные')
+ const board=$('shareBoardContent')
+ const canvas=document.createElement('canvas')
+ canvas.setAttribute('role','img')
+ canvas.setAttribute('aria-label',[red,blue].map((t,i)=>(i?'Синие справа: ':'Красные слева: ')+t.slots.filter(Boolean).map(courtLabel).join(', ')+(t.rest.length?'. Замены: '+t.rest.map(courtLabel).join(', '):'')).join('. '))
+ board.replaceChildren(canvas)
+ drawFormation(canvas,red,blue,window.innerWidth<650&&window.innerHeight>window.innerWidth)
  $('shareBoardDate').textContent=$('matchDate').value?new Date($('matchDate').value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''
+}
+window.addEventListener('resize',()=>{if($('shareBoardOverlay').classList.contains('open'))renderShareBoard()})
+$('saveCourt').onclick=()=>{
+ const canvas=$('shareBoardContent').querySelector('canvas')
+ if(!canvas)return
+ const link=document.createElement('a')
+ link.href=canvas.toDataURL('image/png');link.download='Волейбол '+($('matchDate').value||'составы')+'.png';link.click()
 }
 
 start();
