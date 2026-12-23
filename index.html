@@ -370,6 +370,78 @@ body{line-height:1.42}
 @media(max-width:650px){.share-board{padding:9px}.share-board-header{margin:4px 3px 10px}.share-board-heading{font-size:20px}.share-board-actions button{font-size:13px;padding:8px}.share-board-actions{gap:5px}}
 @media screen and (orientation:landscape) and (max-height:650px){.share-board{max-width:min(100%,160vh);padding:6px}.share-board-header{margin:0 0 4px}.share-board-header>div{display:flex;gap:14px;align-items:center}.share-board-heading{font-size:16px}.share-board-close{padding:4px 10px}#shareBoardContent canvas{max-height:calc(100dvh - 106px);object-fit:contain}.share-board-actions{margin-top:5px}.share-board-actions button{min-height:32px;padding:4px 12px}}
 @media print{body.share-board-open> :not(#shareBoardOverlay){display:none!important}.share-board{max-width:none}.share-board-actions{display:none!important}}
+
+#pinned[hidden],.share-board-actions [hidden]{display:none!important}
+#pinned{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px auto 0}
+#pinned .line{margin:0 auto 14px;max-width:880px}
+#pinnedCourt canvas{display:block;width:100%;max-width:880px;border-radius:12px;margin:auto}
+#pinned h2{font-size:21px}
+#pinTeams:disabled,#saveCourt:disabled{opacity:.55;cursor:default}
+body:has(#rivalries.active,#matches.active) main>.stats{display:none}
+#matches .section-head h3,#rivalries .section-head h3{font-size:26px;letter-spacing:-.7px}
+#matches .section-head .muted,#rivalries .section-head .muted{display:none}
+.match-list{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.fixture,.duelbar,.leader,.duelTable,.duelSelect{background:white;border:1px solid #dfe7f3;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px #19336306}
+.hot{--ink:#b92343;--wash:#fff0f2;color:var(--ink)}.cool{--ink:#225bc7;--wash:#eaf2ff;color:var(--ink)}
+.gamebar,.duelTitle,.setline,.duelSelect{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gamebar{padding:16px 18px;font-size:14px;color:#516581;font-weight:600}
+.outcome{font-size:13px;border-radius:20px;background:var(--wash,#eef3fb);padding:5px 10px}
+.gameScore{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;background:linear-gradient(112deg,#ffe4e9,#fff 48%,#fff 52%,#deebff);padding:18px 0;position:relative}
+.gameScore:before,.gameScore:after{content:'';position:absolute;top:17%;height:66%;width:5px;background:#ea3955;border-radius:6px;left:-1px}
+.gameScore:after{right:-1px;left:auto;background:#2365e9}
+.gameScore b{font-size:36px;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.2}
+.gameScore em{font-style:normal;color:#98a6bb;font-size:29px}
+.gameScore strong{font-size:19px}
+.lists,.leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lists{padding:16px 0}
+.lists>div{padding:0 15px}
+.lists>div+div{border-left:1px solid #e6ecf5}
+.athlete{display:flex;align-items:center;gap:9px;color:#203555;font-size:15px;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.lists .athlete{min-height:44px}
+.portrait{display:grid;place-items:center;object-fit:cover;flex:none;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:12px;color:var(--ink,#33559a);background:var(--wash,#e9f1ff)}
+.present{border-top:1px solid #e6edf7;padding:14px 18px;font-size:14px;color:#506481}
+.present summary{font-weight:bold;cursor:pointer}
+.present p{line-height:1.65;margin:10px 0 0}
+.fixture .match-admin{margin:0 16px 14px}
+.fixture .delete-match{background:#fff1f4;color:#a52c46;font-size:13px}
+#rivalryTeamStats{display:block;margin-bottom:16px}
+.duelbar{padding:22px 28px;background:linear-gradient(105deg,#fff1f3,white 48%,#eff6ff)}
+.duelTitle>div{display:flex;align-items:center;gap:16px;font-weight:bold;font-size:19px}
+.duelTitle b{font-size:36px}
+.duelTitle span,.setline span,.leader small{font-size:14px;color:#556781}
+.splitbar{display:flex;height:12px;border-radius:10px;background:#2465de;overflow:hidden;margin:12px 0 16px}
+.splitbar i{background:#e53e5e;border-right:3px solid white}
+.setline b{font-size:19px}
+.duelSelect{padding:15px 20px;font-weight:bold;margin-bottom:16px}
+#rivalPlayer{width:min(60%,370px);font-size:16px;background-color:#f6f9ff}
+.leaders{gap:14px}
+.leader{padding:17px 20px}
+.leader .athlete{font-size:18px;margin:10px 0}
+.leader:last-child .portrait{background:#ddf6f1;color:#09725e}
+.duelTable{margin-top:18px}
+.duelTable h4{margin:20px;font-size:19px}
+.duelTable table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.duelTable th,.duelTable td{text-align:center;padding:13px 15px;border-bottom:1px solid #eaf0f8;font-size:15px}
+.duelTable th{background:#f6f9fd;color:#516684;font-size:14px}
+.duelTable :is(td,th):first-child{text-align:left}
+.duelTable tbody tr:hover{background:#f8fbff}
+.won{color:#067759;font-weight:bold}.lost{color:#bb3752;font-weight:bold}
+.rate{max-width:110px;margin:auto;font-weight:bold}
+.rate div{height:5px;background:#e6edf8;border-radius:6px;margin-top:5px;overflow:hidden}
+.rate i{height:100%;background:#2865e4;display:block;border-radius:6px}
+@media(max-width:920px){.match-list{grid-template-columns:1fr}}
+@media(max-width:620px){
+#pinned{padding:9px}#pinned h2{font-size:17px}#pinned .line{margin:4px 2px 10px}#removePin{font-size:13px;padding:8px}
+.lists>div{padding:0 8px}.athlete{font-size:14px;gap:6px}.portrait{width:26px;height:26px;font-size:11px}
+.gamebar{font-size:13px;padding:12px}.outcome{font-size:12px;padding:5px 8px}.gameScore strong{font-size:16px}.gameScore b{font-size:29px}
+.duelbar,.duelSelect,.leader{padding:13px}.duelTitle>div{gap:7px;font-size:15px}.duelTitle b{font-size:24px}.leaders{gap:8px}.leader .athlete{font-size:15px}.leader small,.duelTitle span{font-size:13px}
+.duelTable table,.duelTable tbody{display:block}
+.duelTable tr{display:grid;grid-template-columns:1fr 1.1fr 1.4fr 1.1fr;align-items:center}
+.duelTable th:first-child{display:none}
+.duelTable td:first-child{grid-column:1/-1;border:0;padding:12px 15px 5px}
+.duelTable th,.duelTable td{padding:7px 3px 11px;font-size:14px}.duelTable th{font-size:12px;padding-block:12px}
+.duelTable .athlete{font-size:16px;font-weight:bold}.rate{max-width:55px}.duelTable h4{margin:14px}
+}
 </style>
 </head>
 
@@ -411,6 +483,7 @@ body{line-height:1.42}
 
  <section id="signup" class="section active">
 <section class="hero"><canvas width="1440" height="480" class="art"></canvas><div class="label" data-icon="calendar">Ближайшая игра</div><h1 id="gameTitle">Ближайшая игра</h1><div class="meta"><span data-icon="clock">2 часа 30 минут</span><span data-icon="users" id="count"></span></div></section>
+<section id="pinned" hidden><div class="line"><h2>Расстановка команд</h2><button id="removePin" class="secondary" hidden>Открепить состав</button></div><div id="pinnedCourt"></div></section>
 <div class="card"><h2>Ты придёшь?</h2><button class="pick" id="choose"></button><div class="actions"><button class="yes" data-icon="check" id="yes">Приду</button><button class="no" data-icon="cross" id="no">Не приду</button></div><div class="hint" role="status" id="hint"></div></div>
 <p id="signupError" role="alert"></p><div id="adminSignup" hidden><button class="secondary" id="mark">Отметить игроков</button><button id="divide" disabled>Разделить на две команды</button></div><div class="line"><h2>Состав на игру</h2><span class="muted" id="total"></span></div><div class="groups" id="groups"></div>
 <dialog id="picker"><div class="line"><h2>Выбери своё имя</h2><button aria-label="Закрыть" data-icon="cross" onclick="document.getElementById('picker').close()"></button></div><input id="find" placeholder="Поиск по имени или фамилии" type="search" aria-label="Поиск игрока"><div id="choices"></div></dialog>
@@ -543,23 +616,14 @@ body{line-height:1.42}
  <section class="section" id="rivalries">
   <div class="section-head">
    <div>
-    <h3>⚔️ История противостояний</h3>
+    <h3>Противостояния</h3>
     <div class="muted">Личные дуэли, партнёрства и история команд</div>
    </div>
   </div>
 
   <div id="rivalryTeamStats" class="stats"></div>
 
-  <div class="form-panel">
-   <h4>👤 Личная статистика игрока</h4>
-   <div class="muted" style="margin-bottom:10px">
-    Выбери игрока, чтобы посмотреть его личные противостояния.
-   </div>
-   <select id="rivalPlayer" style="width:100%">
-    <option value="">Выбери игрока</option>
-   </select>
-  </div>
-
+  <label class="duelSelect" for="rivalPlayer">Игрок<select id="rivalPlayer"><option value="">Выбери игрока</option></select></label>
   <div id="rivalryContent"></div>
  </section>
 </main>
@@ -582,7 +646,7 @@ body{line-height:1.42}
   <div id="shareBoardContent"></div>
 
   <div class="share-board-actions">
-   <button id="saveCourt">Сохранить PNG</button><button id="printShareBoard" class="secondary">Печать / PDF</button>
+   <button id="pinTeams" hidden>Закрепить</button><button id="unpinTeams" class="secondary" hidden>Открепить состав</button><button id="saveCourt" class="secondary">Сохранить PNG</button><button id="printShareBoard" class="secondary">Печать / PDF</button>
    <button id="closeShareBoardBottom" class="secondary">Закрыть</button>
   </div>
  </div>
@@ -895,61 +959,29 @@ function renderPlayers(){
  }).join("");
 }
 
-function renderMatches(){
- const list=$("matchesList");
- if(!data.matches.length){
-  list.innerHTML='<div class="empty">Матчей пока нет.</div>';
-  return;
- }
-
- list.innerHTML=data.matches.map((m,i)=>{
-  const winner=getWinner(m);
-  const redWin=winner==="Красные";
-  const blueWin=winner==="Синие";
-  const redPlayers=roster(m,"red");
-  const bluePlayers=roster(m,"blue");
-  const attendance=attendanceOf(m);
-
-  return `
-   <article class="match-card">
-    <div class="match-date">${esc(m.date||"Дата не указана")}</div>
-    <div class="scoreline">
-     <span class="team">🔴 КРАСНЫЕ</span>
-     <span class="score">
-      ${m.red!==null&&m.red!==undefined&&m.blue!==null&&m.blue!==undefined
-       ?`<span class="${redWin?"winner":""}">${esc(m.red)}</span>:<span class="${blueWin?"winner":""}">${esc(m.blue)}</span>`
-       :'<span style="font-size:14px;letter-spacing:0;color:var(--muted)">Без счёта</span>'}
-     </span>
-     <span class="team">🔵 СИНИЕ</span>
-    </div>
-    <div class="match-result">
-     ${redWin?"ПОБЕДА КРАСНЫХ":blueWin?"ПОБЕДА СИНИХ":"НИЧЬЯ"}
-    </div>
-    <div class="match-rosters">
-     <div class="roster-box">
-      <div class="roster-title red">🔴 СОСТАВ КРАСНЫХ</div>
-      <div class="roster-names">${redPlayers.length?redPlayers.map(esc).join(", "):"Состав не указан"}</div>
-     </div>
-     <div class="roster-box">
-      <div class="roster-title blue">🔵 СОСТАВ СИНИХ</div>
-      <div class="roster-names">${bluePlayers.length?bluePlayers.map(esc).join(", "):"Состав не указан"}</div>
-     </div>
-    </div>
-    <div class="roster-box" style="margin-top:10px">
-     <div class="roster-title">👥 ПРИСУТСТВОВАЛИ (${attendance.length})</div>
-     <div class="roster-names">${attendance.length?attendance.map(esc).join(", "):"Нет данных"}</div>
-    </div>
-    ${isAdmin?`
-     <div class="match-admin">
-      <button class="danger delete-match" data-i="${i}">Удалить матч</button>
-     </div>
-    `:""}
-   </article>`;
- }).join("");
+function clubFace(name){
+ const p=data.players.find(q=>samePlayer(q.name,name))
+ return p?.avatar?'<img class="portrait" loading="lazy" src="'+esc(p.avatar)+'" alt="">':'<span class="portrait" aria-hidden="true">'+esc(name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join(''))+'</span>'
 }
-
-/* СПИСОК ПРИСУТСТВУЮЩИХ */
-
+function matchPeople(list){
+ return list.map(name=>'<div class="athlete">'+clubFace(name)+'<span>'+esc(name)+'</span></div>').join('')||'<span class="muted">Состав не указан</span>'
+}
+function renderMatches(){
+ const list=$('matchesList')
+ list.innerHTML=data.matches.map((m,i)=>({m,i})).sort((a,b)=>String(b.m.date||'').localeCompare(String(a.m.date||''))).map(({m,i})=>{
+ const w=getWinner(m),red=roster(m,'red'),blue=roster(m,'blue'),att=attendanceOf(m)
+ const scored=m.red!=null&&m.blue!=null
+ const date=new Date(String(m.date||'').slice(0,10)+'T12:00:00')
+ const title=isNaN(date)?esc(m.date||'Дата не указана'):date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})
+ const label=w==='Красные'?'Победа красных':w==='Синие'?'Победа синих':scored?'Ничья':'Без счёта'
+ return `<article class="fixture">
+ <div class="gamebar"><time>${title}</time><span class="outcome ${w==='Красные'?'hot':w==='Синие'?'cool':''}">${label}</span></div>
+ <div class="gameScore"><strong class="hot">Красные</strong><b>${scored?esc(m.red)+' <em>:</em> '+esc(m.blue):'–'}</b><strong class="cool">Синие</strong></div>
+ <div class="lists"><div class="hot">${matchPeople(red)}</div><div class="cool">${matchPeople(blue)}</div></div>
+ <details class="present"><summary>Присутствовали · ${att.length}</summary><p>${att.map(esc).join(', ')||'Нет данных'}</p></details>
+ ${isAdmin?'<div class="match-admin"><button class="danger delete-match" data-i="'+i+'">Удалить матч</button></div>':''}</article>`
+ }).join('')||'<div class="empty">Матчей пока нет.</div>'
+}
 function renderRosterOptions(){
  const attendanceBox=$("attendanceOptions");
 
@@ -1172,7 +1204,7 @@ function renderAttendance(){
  const rows=data.players.map(p=>({
   player:p,
   ...attendanceStats(p.name)
- })).sort((a,b)=>b.attended-a.attended||b.percent-a.percent);
+ })).sort((a,b)=>b.attended-a.attended||b.percent-a.percent||a.player.name.localeCompare(b.player.name,"ru"));
 
  const total=data.matches.length;
 
@@ -1200,7 +1232,7 @@ function renderAttendance(){
          ${r.player.avatar
           ?`<img src="${esc(r.player.avatar)}" alt="">`
           :'<span class="mini-avatar">🏐</span>'}
-         <span>${index===0&&r.attended>0?"🥇 ":""}${esc(r.player.name)} ${r.player.gender?`(${r.player.gender})`:""}</span>
+         <span>${esc(r.player.name)} ${r.player.gender?`(${r.player.gender})`:""}</span>
         </div>
        </td>
        <td><strong>${r.attended}/${total}</strong></td>
@@ -1303,127 +1335,36 @@ function renderRivalries(){
    }>${esc(p.name)} ${p.gender?`(${p.gender})`:""}</option>
   `).join("");
 
- let redWins=0,blueWins=0,draws=0;
+ let redWins=0,blueWins=0;
  let redSets=0,blueSets=0;
 
  data.matches.forEach(m=>{
   const winner=getWinner(m);
   if(winner==="Красные")redWins++;
   else if(winner==="Синие")blueWins++;
-  else draws++;
+
 
   redSets+=Number(m.red)||0;
   blueSets+=Number(m.blue)||0;
  });
 
- teamBox.innerHTML=`
-  <div class="stat">
-   <div class="stat-label">🔴 Победы красных</div>
-   <div class="stat-value green">${redWins}</div>
-  </div>
-  <div class="stat">
-   <div class="stat-label">🔵 Победы синих</div>
-   <div class="stat-value blue">${blueWins}</div>
-  </div>
-  <div class="stat">
-   <div class="stat-label">Ничьи</div>
-   <div class="stat-value orange">${draws}</div>
-  </div>
-  <div class="stat">
-   <div class="stat-label">Партии</div>
-   <div class="stat-value">${redSets}:${blueSets}</div>
-  </div>
- `;
-
- if(!data.players.length){
-  content.innerHTML='<div class="empty">Нет зарегистрированных игроков.</div>';
-  return;
+ const n=redWins+blueWins
+ teamBox.innerHTML=`<div class="duelbar">
+ <div class="duelTitle"><div class="hot">Красные <b>${redWins}</b></div><span>Победы</span><div class="cool"><b>${blueWins}</b> Синие</div></div>
+ <div class="splitbar"><i style="width:${n?redWins/n*100:50}%"></i></div>
+ <div class="setline"><b>${redSets}</b><span>Выигранные партии</span><b>${blueSets}</b></div></div>`
+ if(!selected||!data.players.some(p=>samePlayer(p.name,selected))){content.innerHTML='';return}
+ const stats=getRivalryStats(selected)
+ function table(title,items){
+ return `<section class="duelTable"><h4>${title}</h4>${items.length?`<table><thead><tr><th>Игрок</th><th>Матчи</th><th>Победы</th><th>Поражения</th><th>% побед</th></tr></thead>
+ <tbody>${items.map(p=>`<tr><td><div class="athlete">${clubFace(p.name)}<span>${esc(p.name)}</span></div></td><td>${p.matches}</td><td class="won">${p.wins}</td><td class="lost">${p.losses}</td><td><div class="rate">${p.percent}%<div><i style="width:${p.percent}%"></i></div></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Пока нет общих матчей.</div>'}</section>`
  }
-
- if(!selected){
-  content.innerHTML=`
-   <div class="empty">
-    Выбери игрока, чтобы увидеть его личных соперников и лучших партнёров.
-   </div>
-  `;
-  return;
- }
-
- const stats=getRivalryStats(selected);
-
- function renderTable(items){
-  if(!items.length){
-   return '<div class="empty">Пока недостаточно данных для статистики.</div>';
-  }
-
-  return `
-   <div class="rivalry-table-wrap">
-    <table class="rivalry-table">
-     <thead>
-      <tr>
-       <th>Игрок</th>
-       <th>Матчи</th>
-       <th>Победы</th>
-       <th>Поражения</th>
-       <th>Ничьи</th>
-       <th>% побед</th>
-      </tr>
-     </thead>
-     <tbody>
-      ${items.map((p,index)=>`
-       <tr>
-        <td>${index===0?"🏆 ":""}${esc(p.name)}</td>
-        <td><strong>${p.matches}</strong></td>
-        <td class="good">${p.wins}</td>
-        <td class="bad">${p.losses}</td>
-        <td>${p.draws}</td>
-        <td class="percent">${p.percent}%</td>
-       </tr>
-      `).join("")}
-     </tbody>
-    </table>
-   </div>
-  `;
- }
-
- const topOpponent=stats.opponents[0];
- const topPartner=stats.partners[0];
-
- content.innerHTML=`
-  ${topOpponent?`
-   <div class="rivalry-highlight">
-    <strong>⚔️ ${esc(topOpponent.name)}</strong>
-    <span>Самый часто встречающийся соперник: ${topOpponent.matches} матчей</span>
-   </div>
-  `:""}
-
-  ${topPartner?`
-   <div class="rivalry-highlight">
-    <strong>🤝 ${esc(topPartner.name)}</strong>
-    <span>Самый частый партнёр: ${topPartner.matches} совместных матчей</span>
-   </div>
-  `:""}
-
-  <div class="form-panel rivalry-section">
-   <h4 class="rivalry-title">⚔️ Личные противостояния</h4>
-   <div class="rivalry-description">
-    Статистика матчей, в которых выбранный игрок и его соперники находились в разных командах.
-   </div>
-   ${renderTable(stats.opponents)}
-  </div>
-
-  <div class="form-panel rivalry-section">
-   <h4 class="rivalry-title">🤝 Лучшие партнёры</h4>
-   <div class="rivalry-description">
-    Статистика совместных выступлений в одной команде.
-   </div>
-   ${renderTable(stats.partners)}
-  </div>
- `;
+ function leader(title,p){return p?`<div class="leader"><small>${title}</small><div class="athlete">${clubFace(p.name)}<b>${esc(p.name)}</b></div><small>Матчей · ${p.matches}</small></div>`:''}
+ content.innerHTML='<div class="leaders">'+leader('Частый соперник',stats.opponents[0])+leader('Частый партнёр',stats.partners[0])+'</div>'+table('Друг против друга',stats.opponents)+table('В одной команде',stats.partners)
 }
 
 function render(){
- drawSignup();
+ pinVisual="";updatePinControls();drawSignup();
  if(!isAdmin)$("bulk").close();
  renderStats();
  renderPlayers();
@@ -2275,7 +2216,7 @@ async function syncSignup(changes=null){
  if(seq!==signupSequence)return false
  if(error)throw error
  if(st.day!==response.day){st.selected=null;$('bulk').close();$('picker').close()}
- st.day=response.day;st.answers=new Map(response.answers.map(x=>[x.name,x]))
+ st.day=response.day;readPin();st.answers=new Map(response.answers.map(x=>[x.name,x]))
  $('signupError').textContent=''
  return true
  }catch(e){
@@ -2376,7 +2317,97 @@ function drawUniform(c,x,y,size,red){
  shape('M-30 85Q0 90 30 85L30 90Q0 95 -30 90Z',dark+'66')
  c.restore()
 }
-function drawFormation(canvas,red,blue,compact){
+const portraitCache=new Map()
+function loadFace(src){
+ if(!portraitCache.has(src)){
+  const promise=new Promise(resolve=>{
+   const img=new Image()
+   img.crossOrigin='anonymous'
+   img.onload=()=>resolve(img)
+   img.onerror=()=>resolve(null)
+   img.src=src
+  })
+  portraitCache.set(src,promise)
+ }
+ return portraitCache.get(src)
+}
+function faceOrShirt(c,p,x,y,size,red,photos){
+ const img=photos.get(p.avatar)
+ if(!img||!img.naturalWidth)return drawUniform(c,x,y,size,red)
+ const r=size*.49,cy=y+size*.47,d=Math.min(img.naturalWidth,img.naturalHeight)
+ c.save()
+ c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.fillStyle='white';c.fill()
+ c.lineWidth=5;c.strokeStyle=red?'#d92240':'#115dd4';c.stroke()
+ c.beginPath();c.arc(x,cy,r-5,0,Math.PI*2);c.clip()
+ c.drawImage(img,(img.naturalWidth-d)/2,(img.naturalHeight-d)/2,d,d,x-r+5,cy-r+5,2*r-10,2*r-10)
+ c.restore()
+}
+async function paintBoard(canvas,red,blue){
+ const photos=new Map(),mobile=window.innerWidth<650&&window.innerHeight>window.innerWidth
+ drawFormation(canvas,red,blue,mobile,photos)
+ const srcs=[...new Set([...red.slots,...blue.slots].map(p=>p?.avatar).filter(Boolean))]
+ await Promise.all(srcs.map(async src=>{
+ const img=await Promise.race([loadFace(src),new Promise(resolve=>setTimeout(()=>resolve(null),7000))])
+ if(img&&canvas.isConnected){photos.set(src,img);drawFormation(canvas,red,blue,mobile,photos)}
+ }))
+}
+let pinned=null,pinBusy=false,pinSequence=0,pinVisual='',displayedLineup=null
+function packed(team){return [...team.slots,...team.rest].map(p=>p?.name||null)}
+function unpacked(names){
+ const players=names.map(n=>n?(data.players.find(p=>samePlayer(p.name,n))||{name:n}):null)
+ return {slots:players.slice(0,6),rest:players.slice(6).filter(Boolean)}
+}
+function lineupKey(lineup){return lineup?JSON.stringify([lineup.game_day,lineup.red_names,lineup.blue_names]):''}
+function updatePinControls(){
+ const active=pinned&&pinned.game_day===signupState.day
+ const same=active&&lineupKey(pinned)===lineupKey(displayedLineup)
+ $('pinTeams').hidden=!isAdmin||!displayedLineup||displayedLineup.game_day!==signupState.day
+ $('pinTeams').disabled=pinBusy||!!same
+ $('pinTeams').textContent=same?'Закреплено':active?'Заменить состав':'Закрепить'
+ $('unpinTeams').hidden=!isAdmin||!active
+ $('unpinTeams').disabled=pinBusy
+ $('removePin').hidden=!isAdmin||!active
+ $('removePin').disabled=pinBusy
+ $('pinned').hidden=!active
+ if(!active){pinVisual='';$('pinnedCourt').replaceChildren();return}
+ const key=lineupKey(pinned)+'/'+(window.innerWidth<650&&window.innerHeight>window.innerWidth)
+ if(pinVisual===key)return
+ pinVisual=key
+ const canvas=document.createElement('canvas')
+ canvas.setAttribute('role','img')
+ canvas.setAttribute('aria-label','Красные: '+pinned.red_names.filter(Boolean).join(', ')+'. Синие: '+pinned.blue_names.filter(Boolean).join(', '))
+ $('pinnedCourt').replaceChildren(canvas)
+ paintBoard(canvas,unpacked(pinned.red_names),unpacked(pinned.blue_names))
+}
+async function readPin(){
+ if(pinBusy||!signupState.day)return
+ const seq=++pinSequence,day=signupState.day
+ if(pinned?.game_day!==day){pinned=null;updatePinControls()}
+ const r=await db.from('volley_pinned_lineup').select('game_day,red_names,blue_names').eq('game_day',day).maybeSingle()
+ if(seq!==pinSequence||day!==signupState.day||r.error)return
+ pinned=r.data;updatePinControls()
+}
+async function changePin(remove){
+ if(!isAdmin||pinBusy||!signupState.day)return
+ if(!remove&&(!displayedLineup||displayedLineup.game_day!==signupState.day))return
+ if(!remove&&pinned&&!confirm('Заменить опубликованный состав новым?'))return
+ pinBusy=true;++pinSequence;updatePinControls()
+ const day=signupState.day,record=displayedLineup
+ try{
+ const table=db.from('volley_pinned_lineup')
+ const result=remove?await table.delete().eq('game_day',day).select('game_day'):await table.upsert(record,{onConflict:'game_day'}).select('game_day').single()
+ if(result.error||remove&&!result.data.length)throw Error()
+ pinned=remove?null:record
+ if(!remove){closeShareBoard();document.querySelector('[data-tab="signup"]').click()}
+ }catch(e){alert('Не удалось изменить закреплённый состав. Проверь дату игры и вход администратора.')}
+ finally{pinBusy=false;updatePinControls();readPin()}
+ if(!remove&&pinned===record)$('pinned').scrollIntoView({block:'nearest'})
+}
+$('pinTeams').onclick=()=>changePin(false)
+$('unpinTeams').onclick=$('removePin').onclick=()=>changePin(true)
+window.addEventListener('resize',updatePinControls)
+
+function drawFormation(canvas,red,blue,compact,photos){
  const W=1000,H=compact?822:598,top=compact?95:72,margin=22,bottom=H-margin
  const subs=[red,blue].map(t=>t.rest.map(courtLabel))
  const extra=subs.some(a=>a.length)?(compact?96:70):0
@@ -2418,7 +2449,7 @@ function drawFormation(canvas,red,blue,compact){
  const p=side.slots[zone];if(!p)return
  const x=xs[n%2],y=top+(Math.floor(n/2)+.5)*rh
  const size=compact?122:91
- drawUniform(c,x,y-size*.5-(compact?25:17),size,isRed)
+ faceOrShirt(c,p,x,y-size*.5-(compact?25:17),size,isRed,photos)
  const label=courtLabel(p),font=compact?37:26
  c.font='700 '+font+'px Arial,sans-serif'
  const width=Math.min(226,c.measureText(label).width+22)
@@ -2439,7 +2470,10 @@ function renderShareBoard(){
  canvas.setAttribute('role','img')
  canvas.setAttribute('aria-label',[red,blue].map((t,i)=>(i?'Синие справа: ':'Красные слева: ')+t.slots.filter(Boolean).map(courtLabel).join(', ')+(t.rest.length?'. Замены: '+t.rest.map(courtLabel).join(', '):'')).join('. '))
  board.replaceChildren(canvas)
- drawFormation(canvas,red,blue,window.innerWidth<650&&window.innerHeight>window.innerWidth)
+ displayedLineup={game_day:$('matchDate').value||signupState.day,red_names:packed(red),blue_names:packed(blue)}
+ updatePinControls()
+ $('saveCourt').disabled=true
+ paintBoard(canvas,red,blue).finally(()=>{if(canvas.isConnected)$('saveCourt').disabled=false})
  $('shareBoardDate').textContent=$('matchDate').value?new Date($('matchDate').value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''
 }
 window.addEventListener('resize',()=>{if($('shareBoardOverlay').classList.contains('open'))renderShareBoard()})
