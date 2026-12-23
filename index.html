@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volleyball Club | Team Stats</title>
+<title>Volleyball Club | Запись и статистика</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
- --bg:#08111f;--panel:#111e31;--panel2:#17263c;
- --line:#263750;--text:#edf3fc;--muted:#8fa2bd;
- --green:#20d69b;--blue:#3988ff;--orange:#ffad42;--red:#ff6474;
+ --bg:#f4f7fc;--panel:#ffffff;--panel2:#eef4fc;
+ --line:#dae4f1;--text:#17294a;--muted:#566982;
+ --green:#008366;--blue:#205de4;--orange:#b26200;--red:#cb344b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:700}
-button.secondary{background:#263750;color:#dce8fa}
+button.secondary{background:#dae4f1;color:#244a86}
 button.danger{background:#713342;color:#fff}
 button:hover{filter:brightness(1.12)}
-.topbar{background:#0d192b;border-bottom:1px solid var(--line);padding:18px 20px}
+.topbar{background:#ffffff;border-bottom:1px solid var(--line);padding:18px 20px}
 .top-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#3988ff,#20d69b);display:grid;place-items:center;font-size:23px}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#205de4,#008366);display:grid;place-items:center;font-size:23px}
 .brand h1{font-size:19px;margin:0}
 .brand small{display:block;color:var(--muted);margin-top:4px;font-size:11px;letter-spacing:1px}
 .top-actions{display:flex;align-items:center;gap:8px}
@@ -36,7 +36,7 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 .stat-label{font-size:12px;color:var(--muted)}
 .stat-value{font-size:27px;font-weight:800;margin-top:8px}
 .stat-value.green{color:var(--green)}
-.stat-value.blue{color:#72aaff}
+.stat-value.blue{color:#245bc4}
 .stat-value.orange{color:var(--orange)}
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
 .tab{background:transparent;color:var(--muted);border-radius:0;padding:12px 16px;border-bottom:2px solid transparent;white-space:nowrap}
@@ -50,21 +50,21 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 .player-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .player-identity{display:flex;align-items:center;gap:11px;min-width:0}
-.avatar{width:58px;height:58px;flex-shrink:0;border-radius:50%;object-fit:cover;background:#263750;border:2px solid #354862}
+.avatar{width:58px;height:58px;flex-shrink:0;border-radius:50%;object-fit:cover;background:#dae4f1;border:2px solid #cad7e8}
 .avatar-placeholder{display:grid;place-items:center;font-size:25px}
 .player-name{font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .player-rank{font-size:11px;color:var(--muted);margin-top:5px}
 .gender-badge{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:21px;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800;margin-left:5px;vertical-align:middle}
-.gender-m{background:#18395f;color:#72aaff;border:1px solid #315b8b}
-.gender-f{background:#512b48;color:#ff9bd0;border:1px solid #87466f}
-.gender-none{background:#263750;color:var(--muted);border:1px solid #354862}
-.setter-badge{display:inline-flex;align-items:center;padding:3px 6px;border-radius:6px;background:#244238;border:1px solid #39765d;color:#7ee0b4;font-size:10px;font-weight:700;margin-left:4px;vertical-align:middle}
-.rating{width:52px;height:52px;flex-shrink:0;border-radius:13px;background:#173d3a;border:1px solid #236b5b;display:grid;place-items:center;color:var(--green);font-size:19px;font-weight:800}
+.gender-m{background:#e4efff;color:#245bc4;border:1px solid #c5dafb}
+.gender-f{background:#ffe8f3;color:#a63268;border:1px solid #edc3db}
+.gender-none{background:#dae4f1;color:var(--muted);border:1px solid #cad7e8}
+.setter-badge{display:inline-flex;align-items:center;padding:3px 6px;border-radius:6px;background:#e3f7ef;border:1px solid #bde6d4;color:#087458;font-size:10px;font-weight:700;margin-left:4px;vertical-align:middle}
+.rating{width:52px;height:52px;flex-shrink:0;border-radius:13px;background:#ecf9f4;border:1px solid #bde6d4;display:grid;place-items:center;color:var(--green);font-size:19px;font-weight:800}
 .skill{margin-top:17px}
 .skill-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
 .skill-row span:first-child{color:var(--muted)}
-.track{height:6px;background:#263750;border-radius:10px;overflow:hidden}
-.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#3988ff,#20d69b)}
+.track{height:6px;background:#dae4f1;border-radius:10px;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#205de4,#008366)}
 .player-edit{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:13px}
 .player-edit label{font-size:10px;color:var(--muted)}
 .player-edit input{width:100%;margin-top:5px}
@@ -76,7 +76,7 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 .avatar-edit{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .avatar-edit label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}
 .avatar-edit input{width:100%;font-size:11px;padding:7px}
-input,select{background:#091526;color:white;border:1px solid #354862;border-radius:8px;padding:10px;min-width:0}
+input,select{background:#ffffff;color:var(--text);border:1px solid #cad7e8;border-radius:8px;padding:10px;min-width:0}
 input:focus,select:focus{outline:1px solid var(--blue)}
 input[type=number]{width:100%}
 input[type=checkbox]{accent-color:var(--green)}
@@ -94,18 +94,18 @@ input[type=checkbox]{accent-color:var(--green)}
 .score .winner{color:var(--green)}
 .match-result{text-align:center;color:var(--green);font-size:12px;margin-top:10px;font-weight:bold}
 .match-rosters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.roster-box{background:#0b1728;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+.roster-box{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
 .roster-title{font-size:11px;font-weight:bold;margin-bottom:7px}
 .roster-title.red{color:var(--red)}
-.roster-title.blue{color:#72aaff}
+.roster-title.blue{color:#245bc4}
 .roster-names{font-size:12px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
 .match-admin{margin-top:10px;text-align:right}
 .player-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:15px}
-.player-stat{background:#0b1728;border-radius:8px;padding:8px 4px;text-align:center}
+.player-stat{background:#f5f8fc;border-radius:8px;padding:8px 4px;text-align:center}
 .player-stat strong{display:block;font-size:16px}
 .player-stat span{display:block;color:var(--muted);font-size:9px;margin-top:4px}
 .player-history{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
-.player-history summary{cursor:pointer;color:#a9bdd7;font-size:12px}
+.player-history summary{cursor:pointer;color:#325698;font-size:12px}
 .history-item{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
 .history-win{color:var(--green)}
 .history-loss{color:var(--red)}
@@ -118,36 +118,36 @@ input[type=checkbox]{accent-color:var(--green)}
 .admin-note{color:var(--green);font-size:12px}
 .form-hint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
 .form-actions{margin-top:13px;display:flex;flex-wrap:wrap;gap:8px}
-.attendance-panel{background:#0b1728;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px}
+.attendance-panel{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px}
 .attendance-panel h5{margin:0 0 10px;font-size:13px}
 .attendance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.attendance-option{display:flex;align-items:center;gap:7px;font-size:12px;color:#dce8fa}
+.attendance-option{display:flex;align-items:center;gap:7px;font-size:12px;color:#244a86}
 .attendance-option input{width:16px;height:16px;margin:0}
 .attendance-summary{font-size:11px;color:var(--muted);margin-top:9px}
 .team-board{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
-.team-board-card{background:#0b1728;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+.team-board-card{background:#f5f8fc;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
 .team-board-card.red{border-top:3px solid var(--red)}
 .team-board-card.blue{border-top:3px solid var(--blue)}
 .team-board-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .team-board-title{font-size:15px;font-weight:800}
 .team-board-card.red .team-board-title{color:var(--red)}
-.team-board-card.blue .team-board-title{color:#72aaff}
-.team-board-count{font-size:11px;color:var(--muted);background:#17263c;padding:5px 8px;border-radius:7px}
+.team-board-card.blue .team-board-title{color:#245bc4}
+.team-board-count{font-size:11px;color:var(--muted);background:#eef4fc;padding:5px 8px;border-radius:7px}
 .team-board-roster{display:grid;gap:8px}
-.team-board-player{display:flex;align-items:center;gap:9px;background:#111e31;border:1px solid #263750;border-radius:9px;padding:8px;min-width:0}
+.team-board-player{display:flex;align-items:center;gap:9px;background:#ffffff;border:1px solid #dae4f1;border-radius:9px;padding:8px;min-width:0}
 .team-board-player .avatar{width:36px;height:36px}
 .team-board-player .avatar-placeholder{font-size:17px}
 .team-board-player-name{font-size:12px;font-weight:700;overflow-wrap:anywhere;min-width:0}
 .team-board-player-info{font-size:10px;color:var(--muted);margin-top:3px}
 .team-board-player-rating{margin-left:auto;flex-shrink:0;font-size:13px;font-weight:800;color:var(--green)}
 .team-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.team-metric{background:#17263c;border-radius:8px;padding:8px 5px;text-align:center}
+.team-metric{background:#eef4fc;border-radius:8px;padding:8px 5px;text-align:center}
 .team-metric strong{display:block;font-size:15px}
 .team-metric span{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.team-balance{margin-top:13px;background:#0b1728;border:1px solid var(--line);border-radius:10px;padding:12px}
+.team-balance{margin-top:13px;background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:12px}
 .team-balance-title{font-size:12px;font-weight:800;margin-bottom:9px}
 .team-balance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.team-balance-item{background:#17263c;border-radius:8px;padding:9px;text-align:center}
+.team-balance-item{background:#eef4fc;border-radius:8px;padding:9px;text-align:center}
 .team-balance-item strong{display:block;font-size:15px}
 .team-balance-item span{display:block;font-size:9px;color:var(--muted);margin-top:4px}
 .team-balance-note{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
@@ -156,11 +156,11 @@ input[type=checkbox]{accent-color:var(--green)}
 .attendance-table th{color:var(--muted);font-weight:600}
 .attendance-table tr:last-child td{border-bottom:0}
 .attendance-table td strong{font-size:14px}
-.attendance-bar{height:7px;background:#263750;border-radius:8px;overflow:hidden;min-width:60px}
-.attendance-bar span{display:block;height:100%;background:linear-gradient(90deg,#3988ff,#20d69b)}
+.attendance-bar{height:7px;background:#dae4f1;border-radius:8px;overflow:hidden;min-width:60px}
+.attendance-bar span{display:block;height:100%;background:linear-gradient(90deg,#205de4,#008366)}
 .attendance-player{display:flex;align-items:center;gap:9px}
-.attendance-player img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#263750}
-.attendance-player .mini-avatar{width:32px;height:32px;border-radius:50%;background:#263750;display:grid;place-items:center}
+.attendance-player img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#dae4f1}
+.attendance-player .mini-avatar{width:32px;height:32px;border-radius:50%;background:#dae4f1;display:grid;place-items:center}
 .rivalry-section{margin-top:18px}
 .rivalry-title{font-size:15px;margin:0 0 12px}
 .rivalry-description{color:var(--muted);font-size:11px;margin-bottom:12px;line-height:1.5}
@@ -173,24 +173,24 @@ input[type=checkbox]{accent-color:var(--green)}
 .rivalry-table .good{color:var(--green)}
 .rivalry-table .bad{color:var(--red)}
 .rivalry-table .percent{font-weight:bold}
-.rivalry-highlight{background:#173d3a;border:1px solid #236b5b;border-radius:10px;padding:13px;margin-bottom:12px}
+.rivalry-highlight{background:#ecf9f4;border:1px solid #bde6d4;border-radius:10px;padding:13px;margin-bottom:12px}
 .rivalry-highlight strong{font-size:17px;color:var(--green)}
 .rivalry-highlight span{display:block;font-size:11px;color:var(--muted);margin-top:5px}
 .hidden{display:none!important}
-footer{text-align:center;color:#657b98;padding:30px 10px;font-size:11px}
+footer{text-align:center;color:#566982;padding:30px 10px;font-size:11px}
 
 /* ОТДЕЛЬНОЕ ПОЛНОЭКРАННОЕ ТАБЛО ДЛЯ СКРИНШОТА */
 
 .share-board-overlay{
  position:fixed;inset:0;z-index:9999;
  display:none;align-items:center;justify-content:center;
- padding:12px;background:#050b14;
+ padding:12px;background:#102645aa;
 }
 .share-board-overlay.open{display:flex}
 .share-board{
  width:100%;max-width:650px;
  max-height:100%;overflow:auto;
- background:#0b1728;border:1px solid #263750;
+ background:#f5f8fc;border:1px solid #dae4f1;
  border-radius:16px;padding:15px;
 }
 .share-board-header{
@@ -200,11 +200,11 @@ footer{text-align:center;color:#657b98;padding:30px 10px;font-size:11px}
 .share-board-brand{font-size:10px;color:var(--muted);letter-spacing:2px;font-weight:bold}
 .share-board-heading{font-size:20px;font-weight:900;margin-top:5px}
 .share-board-date{font-size:11px;color:var(--muted);margin-top:4px}
-.share-board-close{background:#263750;padding:8px 12px;flex-shrink:0}
+.share-board-close{background:#dae4f1;padding:8px 12px;flex-shrink:0}
 .share-board-teams{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .share-team{
- border:1px solid #263750;border-radius:11px;
- padding:10px;min-width:0;background:#101e31;
+ border:1px solid #dae4f1;border-radius:11px;
+ padding:10px;min-width:0;background:#ffffff;
 }
 .share-team.red{border-top:4px solid var(--red)}
 .share-team.blue{border-top:4px solid var(--blue)}
@@ -212,12 +212,12 @@ footer{text-align:center;color:#657b98;padding:30px 10px;font-size:11px}
  font-size:14px;font-weight:900;margin-bottom:8px;
 }
 .share-team.red .share-team-title{color:var(--red)}
-.share-team.blue .share-team-title{color:#72aaff}
+.share-team.blue .share-team-title{color:#245bc4}
 .share-team-count{font-size:10px;color:var(--muted);margin-bottom:8px}
 .share-team-names{display:grid;gap:5px}
 .share-player-name{
  font-size:12px;font-weight:700;line-height:1.2;
- padding:6px 7px;border-radius:6px;background:#17263c;
+ padding:6px 7px;border-radius:6px;background:#eef4fc;
  overflow-wrap:anywhere;
 }
 .share-metrics-title{
@@ -226,21 +226,21 @@ footer{text-align:center;color:#657b98;padding:30px 10px;font-size:11px}
 }
 .share-metrics{
  width:100%;border-collapse:collapse;
- background:#101e31;border-radius:9px;overflow:hidden;
+ background:#ffffff;border-radius:9px;overflow:hidden;
 }
 .share-metrics th,.share-metrics td{
  padding:8px 7px;text-align:center;
- border-bottom:1px solid #263750;font-size:11px;
+ border-bottom:1px solid #dae4f1;font-size:11px;
 }
 .share-metrics tr:last-child td{border-bottom:0}
 .share-metrics th{color:var(--muted);font-size:9px;font-weight:700}
 .share-metrics th:first-child,.share-metrics td:first-child{text-align:left}
 .share-metrics .red-value{color:var(--red);font-weight:900}
-.share-metrics .blue-value{color:#72aaff;font-weight:900}
+.share-metrics .blue-value{color:#245bc4;font-weight:900}
 .share-board-footer{
  display:flex;justify-content:space-between;align-items:center;
  gap:8px;margin-top:10px;padding:9px 10px;
- background:#17263c;border-radius:8px;
+ background:#eef4fc;border-radius:8px;
  font-size:10px;color:var(--muted);
 }
 .share-board-footer strong{color:var(--green);font-size:11px}
@@ -301,7 +301,7 @@ body.share-board-open{overflow:hidden}
  .share-board-overlay,.share-board-overlay *{visibility:visible!important}
  .share-board-overlay{
   display:flex!important;position:absolute;inset:0;
-  padding:0;background:#050b14;
+  padding:0;background:#102645aa;
  }
  .share-board{
   max-width:none;max-height:none;width:100%;
@@ -309,6 +309,56 @@ body.share-board-open{overflow:hidden}
  }
  .share-board-close,.share-board-actions{display:none!important}
 }
+
+@scope (#signup){
+.bar,.brand,nav,.line,.actions,.meta,.person,.title,.pick,.foot{display:flex;align-items:center}.bar,.line,.foot{justify-content:space-between}.bar{min-height:78px;gap:20px}.brand{gap:10px;font-size:19px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}.brand span{color:#215ce0}nav{gap:26px;align-self:stretch}nav button{align-self:stretch;font-weight:600;color:#57657e;font-size:15px;position:relative;white-space:nowrap}nav button.on{color:#175be4}nav button.on:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#215ee7;border-radius:4px}.draft{font-size:14px;color:#516581;background:#f1f5fb;border-radius:9px;padding:7px 12px}main{padding:30px 0 42px}.hero{position:relative;background:linear-gradient(112deg,#e1efff,#c4e3ff 60%,#99ccff);border-radius:24px;overflow:hidden;padding:32px 38px;isolation:isolate}.art{position:absolute;height:100%;right:0;top:0;z-index:-1}.label{font-weight:700;font-size:14px;color:#255aca;display:flex;align-items:center;gap:8px}.ico{width:21px;height:21px;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.8vw,48px);letter-spacing:-1.9px;line-height:1.15;margin:11px 0 16px}.meta{gap:22px;font-size:16px;color:#324d75}.meta span,.actions button,.label,.title,.pick{display:flex;align-items:center;gap:9px}.card,.group,details,.panel{background:white;border:1px solid #e0e7f2;border-radius:18px;box-shadow:0 3px 8px #183d7304}.card{margin:20px 0 30px;padding:23px 26px;display:grid;grid-template-columns:1fr 1.65fr 1.7fr;align-items:center;gap:22px}h2{font-size:24px;letter-spacing:-.7px}.card h2{font-size:21px}.pick,.actions button,input,select{border-radius:12px;min-height:50px;padding:12px 16px}.pick,input,select{border:1px solid #d5deeb;background:white;color:#576982;text-align:left;width:100%}.pick .ico:last-child{margin-left:auto}.actions{gap:12px}.actions button{font-weight:bold;flex:1;justify-content:center;white-space:nowrap}.yes{background:#215ee7;color:white}.yes:hover{background:#174ec8;color:white}.no{background:#fff1f2;color:#c44352}.actions button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px currentColor}.actions .yes[aria-pressed=true]{box-shadow:0 0 0 3px white,0 0 0 5px #215ee7}.line{margin:0 0 16px;gap:12px;flex-wrap:wrap}.muted,.foot,small{font-size:14px;color:#61718b}.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}.group{padding:0 20px 10px}.title{font-weight:700;font-size:18px;height:67px;border-bottom:1px solid #edf0f6;letter-spacing:-.3px}.title i,.title b,.avatar{display:grid;place-items:center;border-radius:50%;font-style:normal}.title i{height:30px;width:30px}.title i,.title b{background:var(--t);color:var(--c)}.title b{margin-left:auto;min-width:30px;height:28px;border-radius:9px;font-size:16px}.person{gap:12px;width:100%;text-align:left;font-weight:500;min-height:56px;border-bottom:1px solid #eff2f7}.person:last-child{border:0}.person:hover{background:#f6f9ff}.avatar{font-size:14px;font-weight:bold;width:35px;height:35px;flex:none}.foot{margin-top:24px;gap:12px;flex-wrap:wrap}.foot button,#undo{color:#2357be;font-size:14px}.hint{grid-column:2/-1;color:#34527c;font-size:15px;margin-top:-5px}.hint button{margin-left:14px}.hint:empty{display:none}dialog{border:none;border-radius:22px;padding:24px;width:min(440px,94%);color:inherit;max-height:86dvh}dialog::backdrop{background:#12244366}#choices{max-height:51dvh;overflow:auto;margin-top:12px}.person small{margin-left:auto}.panel,details{padding:18px 22px;margin-bottom:12px}summary{font-weight:bold}details p,.panel p{margin-top:12px}#history{margin-top:20px}.empty{padding:20px 0;color:#61718b}.score{color:#245ad1;margin-left:20px}progress{width:100%;height:9px;accent-color:#2463ee}#history input{max-width:380px;margin-bottom:18px}select{max-width:320px;appearance:none;background:linear-gradient(45deg,transparent 50%,#566887 50%) calc(100% - 21px) 50%/6px 6px no-repeat,linear-gradient(135deg,#566887 50%,transparent 50%) calc(100% - 15px) 50%/6px 6px no-repeat white}.filters{display:flex;gap:12px;flex-wrap:wrap}.panel{overflow-wrap:anywhere}
+@media(max-width:1020px){.bar{flex-wrap:wrap;padding-top:14px;gap:6px}nav{order:3;overflow:auto;width:100%;height:50px}.card{grid-template-columns:1fr 1fr}.card h2,.hint{grid-column:1/-1}.art{right:-70px}.groups{gap:10px}.group{padding:0 12px 8px}.title{font-size:16px}}
+@media(max-width:760px){.groups,.card{grid-template-columns:1fr}.card{padding:18px;gap:14px;margin:14px 0 22px}.groups{gap:14px}.group{padding:0 18px 6px}.hero{padding:22px 18px;border-radius:18px}.art{height:135px;right:-55px;top:auto;bottom:0}.hero h1{font-size:28px;max-width:62%;letter-spacing:-1px;margin:10px 0}.meta{display:grid;gap:4px;font-size:14px}.meta .ico{width:17px}main{padding-top:16px}.title{height:56px;font-size:18px}.person{min-height:51px}.brand{font-size:17px}nav{gap:21px}nav button{font-size:14px}.actions button{padding:12px 7px}.line h2{font-size:21px}.draft{font-size:13px}.hint button{margin:5px 0;display:block}.foot{font-size:13px}.art{opacity:.95}}
+@media(max-width:520px){.art{height:117px;right:-64px}.hero{min-height:186px}.hero h1{max-width:70%}.meta{max-width:55%}.art{mask-image:linear-gradient(to right,transparent 32%,black 58%)}}
+@media(max-width:760px){.hero .art{right:-22px}.hero h1{max-width:66%}}@media(max-width:520px){.hero .art{right:-40px}.hero h1{max-width:62%}}
+.hero{display:block;margin:0}
+button.person,#choose,#picker button,#undo{background:white;color:var(--text);padding:0;border:0}
+#choose{border:1px solid var(--line);padding:10px 14px;color:#425875}
+#undo{color:var(--blue)}
+.avatar{border:none;object-fit:cover;color:#25446b}
+.person{padding:0;font-size:16px}
+#checks{overflow:auto;max-height:53dvh;margin:12px 0}
+#checks input{width:20px;min-height:20px;height:20px;accent-color:var(--blue)}
+#checks label{cursor:pointer}
+#adminSignup{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+#adminSignup[hidden]{display:none}
+#signupError,#bulkError{color:#ab253b}
+button:disabled{opacity:.6;cursor:default}
+#picker button.person{border-bottom:1px solid #eef2f8}
+#picker button.person:hover,button.person:hover{background:#edf5ff}
+#picker .line button{padding:8px}
+}
+body{line-height:1.42}
+.topbar{padding:0 16px}
+.top-inner{min-height:76px;max-width:1068px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.7px;white-space:nowrap;gap:9px}
+.brand span{color:var(--blue)}
+.tabs{align-self:stretch;margin:0;border:0;gap:16px}
+.tab{padding:8px 4px;font-size:15px}
+.tab.active{color:var(--blue);border-color:var(--blue)}
+#loginButton{background:#e8f0fd;color:#2253b4}
+.auth-panel{background:none;border:0;padding:0;margin:0}
+#authText,.auth-panel:has(#loginForm.hidden) #status.ok,body:has(#signup.active) .stats{display:none}
+#loginForm:not(.hidden),#status:not(.ok){margin:12px 0;padding:12px;background:white;border-radius:12px}
+.player-history summary{font-size:16px;color:#2156bb;font-weight:700}
+.avatar-edit label,.avatar-edit input{font-size:14px}
+.share-board-close{color:var(--text)}
+.field{background:#157978;padding:10px 14px;color:white;text-align:center;border-radius:14px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.field b{display:block;font-size:15px;letter-spacing:1px;margin:3px 0}
+.half{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid white;gap:0;background:#f8bc83}
+.half:before{content:'';position:absolute;left:0;right:0;border-top:2px solid #fff;top:66.667%}
+.coral:before{top:33.333%}
+.spot{display:grid;place-items:center;position:relative;height:clamp(69px,11vh,116px);padding:3px}
+.spot span{background:#1555c8;color:white;border:2px solid white;border-radius:14px;padding:8px 5px;width:96%;font-weight:700;font-size:clamp(14px,3.8vw,20px);line-height:1.16;overflow-wrap:anywhere;box-shadow:0 3px 6px #4836152b}
+.coral span{background:#c53043}
+.net{height:10px;margin:0 -9px;background:repeating-linear-gradient(90deg,#173456 0 2px,white 2px 8px);border-block:3px solid #173456}
+@media(max-width:1000px){.top-inner{flex-wrap:wrap;gap:6px;padding-top:12px}.tabs{width:100%;order:3;min-height:48px}.tab{font-size:14px}main{margin:16px auto}}
+@media(max-width:520px){.field{padding:6px}.spot{padding:1px}.spot span{font-size:14px;padding:8px 1px}.net{margin:0 -4px}.brand{font-size:17px}.topbar{padding:0 12px}main{padding:0 12px}.player-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -316,14 +366,12 @@ body.share-board-open{overflow:hidden}
 
 <header class="topbar">
  <div class="top-inner">
-  <div class="brand">
-   <div class="logo">🏐</div>
-   <div>
-    <h1>VOLLEYBALL CLUB</h1>
-    <small>TEAM STATISTICS</small>
-   </div>
-  </div>
-  <div class="top-actions">
+  <div class="brand"><canvas id="logo" width="100" height="100" style="width:39px;height:39px"></canvas><div>Volleyball <span>Club</span></div></div><nav class="tabs"><button class="tab active" data-tab="signup">Запись на игру</button>
+  <button class="tab" data-tab="players">Игроки</button>
+  <button class="tab" data-tab="matches">Матчи</button>
+  <button class="tab" data-tab="attendance">Посещаемость</button>
+  <button class="tab" data-tab="rivalries">Противостояния</button>
+ </nav><div class="top-actions">
    <button id="loginButton">Войти</button>
    <button id="logoutButton" class="secondary hidden">Выход</button>
   </div>
@@ -331,16 +379,7 @@ body.share-board-open{overflow:hidden}
 </header>
 
 <main>
- <div class="hero">
-  <div>
-   <div class="eyebrow">Командная аналитика</div>
-   <h2>Статистика команды</h2>
-   <p>Игроки, рейтинги и результаты матчей</p>
-  </div>
-  <div id="adminLabel" class="admin-note hidden">● Режим администратора</div>
- </div>
-
- <div class="stats">
+ <div id="adminLabel" class="hidden"></div><div class="stats">
   <div class="stat"><div class="stat-label">Игроков</div><div class="stat-value blue" id="playersCount">—</div></div>
   <div class="stat"><div class="stat-label">Матчей сыграно</div><div class="stat-value" id="matchesCount">—</div></div>
   <div class="stat"><div class="stat-label">Побед красных</div><div class="stat-value green" id="redWins">—</div></div>
@@ -359,18 +398,16 @@ body.share-board-open{overflow:hidden}
   <div id="status" class="status">Подключение...</div>
  </div>
 
- <nav class="tabs">
-  <button class="tab active" data-tab="players">Игроки</button>
-  <button class="tab" data-tab="matches">Матчи</button>
-  <button class="tab" data-tab="attendance">Посещаемость</button>
-  <button class="tab" data-tab="rivalries">⚔️ Противостояния</button>
- </nav>
-
- <section class="section active" id="players">
+ <section id="signup" class="section active">
+<section class="hero"><canvas width="1440" height="480" class="art"></canvas><div class="label" data-icon="calendar">Ближайшая игра</div><h1 id="gameTitle">Ближайшая игра</h1><div class="meta"><span data-icon="clock">2 часа 30 минут</span><span data-icon="users" id="count"></span></div></section>
+<div class="card"><h2>Ты придёшь?</h2><button class="pick" id="choose"></button><div class="actions"><button class="yes" data-icon="check" id="yes">Приду</button><button class="no" data-icon="cross" id="no">Не приду</button></div><div class="hint" role="status" id="hint"></div></div>
+<p id="signupError" role="alert"></p><div id="adminSignup" hidden><button class="secondary" id="mark">Отметить игроков</button><button id="divide" disabled>Разделить на две команды</button></div><div class="line"><h2>Состав на игру</h2><span class="muted" id="total"></span></div><div class="groups" id="groups"></div>
+<dialog id="picker"><div class="line"><h2>Выбери своё имя</h2><button aria-label="Закрыть" data-icon="cross" onclick="document.getElementById('picker').close()"></button></div><input id="find" placeholder="Поиск по имени или фамилии" type="search" aria-label="Поиск игрока"><div id="choices"></div></dialog>
+<dialog id="bulk"><div class="line"><h2>Кто придёт?</h2><button aria-label="Закрыть" class="secondary" onclick="document.getElementById('bulk').close()">✕</button></div><small>Поставь галочку, чтобы записать игрока. Сними, чтобы отменить запись.</small><div id="checks"></div><p id="bulkError" role="alert"></p><button id="saveBulk">Сохранить</button></dialog></section><section class="section" id="players">
   <div class="section-head">
    <div>
-    <h3>Рейтинг игроков</h3>
-    <div class="muted">Рейтинг и личная статистика</div>
+    <h3>Игроки</h3>
+    <div class="muted">Нажми на количество игр, чтобы посмотреть историю</div>
    </div>
    <input class="search" id="searchPlayers" placeholder="Поиск игрока...">
   </div>
@@ -554,7 +591,7 @@ let busy=false;
 let generatedTeams=null;
 
 const $=id=>document.getElementById(id);
-const status=msg=>$("status").textContent=msg;
+const status=msg=>{$("status").textContent=msg;$("status").classList.toggle("ok",msg==="Данные успешно загружены.")};
 
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
@@ -572,7 +609,7 @@ function avg(p){
 }
 
 function ratingColor(n){
- return n>=8?"#20d69b":n>=6?"#72aaff":n>=4?"#ffad42":"#ff6474";
+ return n>=8?"#008366":n>=6?"#245bc4":n>=4?"#b26200":"#cb344b";
 }
 
 function validRating(v){
@@ -770,6 +807,8 @@ function renderPlayers(){
      </div>
     `).join(""):""}
 
+    <details class="player-history">
+     <summary>Игр · ${stats.played}</summary>
     <div class="player-stats">
      <div class="player-stat"><strong>${stats.played}</strong><span>МАТЧЕЙ</span></div>
      <div class="player-stat"><strong style="color:var(--green)">${stats.wins}</strong><span>ПОБЕД</span></div>
@@ -786,8 +825,7 @@ function renderPlayers(){
      </div>
     </div>
 
-    <details class="player-history">
-     <summary>История матчей (${stats.history.length})</summary>
+
      ${stats.history.length
       ?stats.history.slice().reverse().map(h=>`
        <div class="history-item">
@@ -1095,86 +1133,6 @@ function renderTeamBoard(){
 
 /* ПУБЛИЧНОЕ ТАБЛО: БЕЗ ИНДИВИДУАЛЬНЫХ ОЦЕНОК */
 
-function renderShareBoard(){
- if(!generatedTeams)return;
-
- const red=getTeamMetrics(generatedTeams.red);
- const blue=getTeamMetrics(generatedTeams.blue);
-
- function shareTeam(team,color){
-  const isRed=color==="red";
-
-  return `
-   <div class="share-team ${color}">
-    <div class="share-team-title">${isRed?"🔴 КРАСНЫЕ":"🔵 СИНИЕ"}</div>
-    <div class="share-team-count">${team.count} ${team.count===1?"игрок":team.count>=2&&team.count<=4?"игрока":"игроков"}</div>
-    <div class="share-team-names">
-     ${team.players.map(p=>`
-      <div class="share-player-name">${esc(p.name)}</div>
-     `).join("")}
-    </div>
-   </div>
-  `;
- }
-
- const rows=[
-  ["Игроков",red.count,blue.count],
-  ["Средний рейтинг",red.average.toFixed(1),blue.average.toFixed(1)],
-  ["Нападение",red.attack,blue.attack],
-  ["Приём",red.receive,blue.receive],
-  ["Подача",red.serve,blue.serve],
-  ["Девушек",red.girls,blue.girls],
-  ["Связующих",red.setters,blue.setters]
- ];
-
- const averageDifference=Math.abs(red.average-blue.average);
- let balanceText="Команды сформированы.";
- if(averageDifference<=0.2){
-  balanceText="Команды практически равны по среднему рейтингу";
- }else if(red.average>blue.average){
-  balanceText="Небольшое преимущество по среднему рейтингу у красных";
- }else{
-  balanceText="Небольшое преимущество по среднему рейтингу у синих";
- }
-
- $("shareBoardContent").innerHTML=`
-  <div class="share-board-teams">
-   ${shareTeam(red,"red")}
-   ${shareTeam(blue,"blue")}
-  </div>
-
-  <div class="share-metrics-title">ОБЩИЕ ПОКАЗАТЕЛИ КОМАНД</div>
-  <table class="share-metrics">
-   <thead>
-    <tr>
-     <th>ПОКАЗАТЕЛЬ</th>
-     <th class="red-value">🔴 КРАСНЫЕ</th>
-     <th class="blue-value">🔵 СИНИЕ</th>
-    </tr>
-   </thead>
-   <tbody>
-    ${rows.map(row=>`
-     <tr>
-      <td>${row[0]}</td>
-      <td class="red-value">${row[1]}</td>
-      <td class="blue-value">${row[2]}</td>
-     </tr>
-    `).join("")}
-   </tbody>
-  </table>
-
-  <div class="share-board-footer">
-   <span>⚖️ Разница среднего рейтинга: <strong>${averageDifference.toFixed(2)}</strong></span>
-   <span>${esc(balanceText)}</span>
-  </div>
- `;
-
- const date=$("matchDate").value;
- $("shareBoardDate").textContent=date
-  ?new Date(date+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})
-  :"Составы на предстоящую игру";
-}
-
 function openShareBoard(){
  if(!generatedTeams){
   alert("Сначала сформируй команды.");
@@ -1454,6 +1412,8 @@ function renderRivalries(){
 }
 
 function render(){
+ drawSignup();
+ if(!isAdmin)$("bulk").close();
  renderStats();
  renderPlayers();
  renderMatches();
@@ -1518,7 +1478,7 @@ async function load(){
 
  generatedTeams=null;
  render();
- status("Данные успешно загружены.");
+ syncSignup();status("Данные успешно загружены.");
 
  if(migrated&&isAdmin)await save();
  else if(migrated)status("Составы восстановлены для отображения. Войдите как администратор, чтобы сохранить исправление в базе.");
@@ -1586,7 +1546,9 @@ function teamBalanceScore(redIndexes,blueIndexes){
  const girlDifference=Math.abs(countGirls(red)-countGirls(blue));
  const setterDifference=Math.abs(countSetters(red)-countSetters(blue));
 
- const categoryPenalty=(girlDifference+setterDifference)*10000;
+ const incompatible=arr=>arr.some(p=>samePlayer(p.name,'Динара'))&&arr.some(p=>samePlayer(p.name,'Марат Юсупов'));
+ if(incompatible(red)||incompatible(blue))return Infinity;
+ const categoryPenalty=girlDifference*10000+setterDifference*100000;
 
  const skillDifference=
   Math.abs(overall(red)-overall(blue))*10+
@@ -1965,11 +1927,12 @@ $("autoTeams").onclick=()=>{
  }
 
  const teams=findBalancedTeams(indexes);
+ if(teams&&teams.blue.some(i=>samePlayer(data.players[i].name,'Илья')))[teams.red,teams.blue]=[teams.blue,teams.red];
 
  if(!teams)return;
 
  generatedTeams=teams;
- renderTeamBoard();
+ renderTeamBoard();openShareBoard();
 
  status("Команды сформированы. Проверь табло перед сохранением матча.");
 };
@@ -2197,7 +2160,7 @@ document.querySelectorAll(".tab").forEach(btn=>{
    .forEach(x=>x.classList.remove("active"));
 
   btn.classList.add("active");
-  $(btn.dataset.tab).classList.add("active");
+  $(btn.dataset.tab).classList.add("active");if(btn.dataset.tab==="signup")syncSignup();
  };
 });
 
@@ -2218,8 +2181,168 @@ async function start(){
   .subscribe();
 }
 
-start();
+;(()=>{
+const c=document.querySelector('.art').getContext('2d')
+c.scale(2,2)
+function path(d,color,w=0){let a=new Path2D(d);if(w){c.lineWidth=w;c.strokeStyle=color;c.stroke(a)}else{c.fillStyle=color;c.fill(a)}}
+path('M0 240 Q220 230 440 90 T740 0 V240Z','#76b9ff65')
+path('M150 240 Q370 210 500 135 T740 58 V240Z','#468dff99')
+path('M280 250 Q510 180 730 25 L730 250Z','#2267eb')
+path('M358 240 Q540 180 750 90 L740 250Z','#1854cf')
+path('M70 230 Q450 198 701 -30','#ffffffa8',2)
+path('M105 246 Q450 210 710 -25','#ffffffa8',1)
+c.save();c.translate(470,155);c.rotate(-.27)
+for(let i=-6;i<18;i++)path('M'+i*21+' 0v180','#123b84a8',1.6)
+for(let i=1;i<10;i++)path('M-126 '+i*19+'h490','#123b84a8',1.6)
+path('M-126 0H370','#f3fbff',10);c.restore()
+for(let [x,y,w] of [[315,80,62],[300,101,40],[331,118,32],[592,40,44],[601,56,22]]){c.lineCap='round';path('M'+x+' '+y+'l'+w+' -12','#fff',4)}
+function ball(ctx,x,y,r){
+ctx.save();ctx.translate(x,y);ctx.scale(r/100,r/100);ctx.rotate(-.28)
+ctx.beginPath();ctx.arc(0,0,100,0,Math.PI*2);ctx.shadowColor='#10367360';ctx.shadowBlur=r>50?30:0;ctx.shadowOffsetY=r>50?18:0;ctx.fillStyle='#ffcb22';ctx.fill();ctx.shadowColor='transparent';ctx.clip()
+function panel(d,col){let a=new Path2D(d);ctx.fillStyle=col;ctx.fill(a);ctx.strokeStyle='#162e723d';ctx.lineWidth=1.2;ctx.stroke(a)}
+for(let i=0;i<3;i++){
+panel('M0 0 Q-27 -55 0 -105 A105 105 0 0 1 91 52.5 Q34 51 0 0', ['#ffce17','#f9fcff','#1554dc'][i])
+panel('M0 0 Q-27 -55 0 -105 A105 105 0 0 1 40 -97 Q-2 -42 0 0',['#fff','#1554dc','#ffce17'][i])
+panel('M0 0 Q-2 -42 40 -97 A105 105 0 0 1 81 -67 Q23 -41 0 0',['#185cee','#ffcf22','#fff'][i])
+ctx.rotate(Math.PI*2/3)}
+let g=ctx.createRadialGradient(-32,-46,3,-23,-33,130);[[0,'#ffffff60'],[.47,'#ffffff08'],[.7,'#102b640f'],[.93,'#0c225b55'],[1,'#b3ddff55']].forEach(([p,s])=>g.addColorStop(p,s));ctx.fillStyle=g;ctx.fillRect(-102,-102,204,204)
+ctx.fillStyle='#13285820';for(let j=-100;j<100;j+=2)for(let k=-100;k<100;k+=2){ctx.beginPath();ctx.arc(k+(j%4)/2,j,.43,0,Math.PI*2);ctx.fill()}
+ctx.restore()}
+ball(c,480,116,94);ball(document.getElementById('logo').getContext('2d'),50,50,48)
+})()
+;
+const shapes={check:'M5 12l5 5L20 6',cross:'M6 6l12 12M6 18L18 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-6 8-6t8 6',users:'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21q0-6 7-6t7 6M17 4q6 4 0 8M18 15q4 1 4 6',down:'M6 9l6 6 6-6'}
+const icon=k=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)))
 
+const signupState={day:null,answers:new Map(),selected:null,pending:false,reading:false}
+let visitorKey=crypto.randomUUID()
+try{visitorKey=localStorage.getItem('vc-guest-v1')||visitorKey;localStorage.setItem('vc-guest-v1',visitorKey)}catch{}
+const orderedPlayers=()=>data.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru'))
+function mini(p){
+ const i=data.players.indexOf(p),colors=['#dceaff','#fbe5da','#eee5ff','#d5f3ed','#ffe4f1','#fff0cb']
+ return (p.avatar?avatarHTML(p):'<span class="avatar" style="background:'+colors[i%6]+'">'+esc(p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(''))+'</span>')+esc(p.name)
+}
+function signupChoices(){
+ const q=normalizeName($('find').value)
+ const list=orderedPlayers().filter(p=>!signupState.answers.has(p.name)&&normalizeName(p.name).includes(q))
+ $('choices').innerHTML=list.map(p=>'<button class="person" data-choose="'+data.players.indexOf(p)+'">'+mini(p)+'</button>').join('')||'<p class="empty">'+(q?'Игрок не найден':'Все уже ответили')+'</p>'
+}
+function drawSignup(){
+ const st=signupState,players=orderedPlayers(),a=st.answers
+ const groups=[players.filter(p=>a.get(p.name)?.yes===true),players.filter(p=>a.get(p.name)?.yes===false),players.filter(p=>!a.has(p.name))]
+ const mine=players.find(p=>a.get(p.name)?.mine)
+ if(!players.some(p=>p.name===st.selected)||!isAdmin&&a.has(st.selected)&&!a.get(st.selected).mine)st.selected=mine?.name||null
+ const chosen=players.find(p=>p.name===st.selected)
+ const v=a.get(st.selected)
+ if(st.day)$('gameTitle').textContent='Четверг, '+new Date(st.day+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
+ $('count').innerHTML=icon('users')+'Придут '+groups[0].length+' из '+players.length
+ $('total').textContent='Ответили '+(players.length-groups[2].length)+' из '+players.length
+ $('choose').innerHTML=(chosen?mini(chosen):icon('user')+(groups[2].length?'Выбери своё имя':'Все ответили'))+icon('down')
+ $('choose').disabled=!st.day||!groups[2].length||st.pending
+ $('yes').disabled=$('no').disabled=!st.day||st.pending||(!chosen&&!groups[2].length)
+ $('yes').setAttribute('aria-pressed',String(v?.yes===true))
+ $('no').setAttribute('aria-pressed',String(v?.yes===false))
+ $('hint').innerHTML=(v?.mine||isAdmin&&v)?'Ответ · '+(v.yes?'Приду':'Не приду')+' <button id="undo">Отменить ответ</button>':''
+ if($('undo'))$('undo').onclick=()=>respond(null)
+ $('groups').innerHTML=groups.map((list,k)=>'<section class="group" style="--c:'+['#008567','#cc4052','#5b6e89'][k]+';--t:'+['#d9f7ee','#ffe8eb','#edf2f8'][k]+'"><h3 class="title"><i>'+icon(['check','cross','clock'][k])+'</i>'+['Придут','Не придут','Без ответа'][k]+'<b>'+list.length+'</b></h3>'+(list.map(p=>{
+ const own=a.get(p.name)?.mine,tag=isAdmin||own||k===2?'button':'div'
+ return '<'+tag+' class="person" '+(tag==='button'?'data-choose="'+data.players.indexOf(p)+'"':'')+'>'+mini(p)+(own?'<small>Мой ответ</small>':'')+'</'+tag+'>'
+ }).join('')||'<p class="empty">Пока никого</p>')+'</section>').join('')
+ $('adminSignup').hidden=!isAdmin
+ $('divide').disabled=groups[0].length<2||st.pending
+ if($('picker').open)signupChoices()
+}
+async function syncSignup(changes=null){
+ const st=signupState
+ if(st.pending||(!changes&&st.reading))return false
+ const seq=++signupSequence
+ st.pending=!!changes;st.reading=true
+ if(changes)drawSignup()
+ try{
+ const {data:response,error}=await db.rpc('volley_signup',{day_arg:st.day,changes,device:visitorKey})
+ if(seq!==signupSequence)return false
+ if(error)throw error
+ if(st.day!==response.day){st.selected=null;$('bulk').close();$('picker').close()}
+ st.day=response.day;st.answers=new Map(response.answers.map(x=>[x.name,x]))
+ $('signupError').textContent=''
+ return true
+ }catch(e){
+ $('signupError').textContent=e.message==='TAKEN'?'Этот игрок уже ответил. Выбери другое имя.':changes?'Не удалось сохранить ответ. Обнови страницу и повтори.':'Не удалось обновить запись. Повторим автоматически.'
+ return false
+ }finally{if(seq===signupSequence){st.pending=st.reading=false;drawSignup()}}
+}
+let signupSequence=0
+function openChooser(){$('find').value='';signupChoices();$('picker').showModal();$('find').focus()}
+$('find').oninput=signupChoices
+$('choose').onclick=openChooser
+$('signup').onclick=e=>{
+ const b=e.target.closest('[data-choose]');if(!b||signupState.pending)return
+ signupState.selected=data.players[+b.dataset.choose].name;$('picker').close();drawSignup();$('yes').focus()
+}
+async function respond(value){
+ const st=signupState
+ if(!st.day)return; if(!st.selected)return openChooser()
+ if(st.pending)return
+ const name=st.selected
+ if(!await syncSignup({[name]:value})){const msg=$('signupError').textContent;if(!st.pending)await syncSignup();$('signupError').textContent=msg;return}
+ if(value===null){st.selected=null;drawSignup()}
+}
+$('yes').onclick=()=>respond(true);$('no').onclick=()=>respond(false)
+$('mark').onclick=()=>{
+ if(!isAdmin)return
+ $('bulkError').textContent=''
+ $('checks').innerHTML=orderedPlayers().map(p=>{
+ const a=signupState.answers.get(p.name)
+ return '<label class="person"><input type="checkbox" value="'+esc(p.name)+'" '+(a?.yes?'checked':'')+'>'+mini(p)+'<small>'+(a?(a.yes?'Придёт':'Не придёт'):'')+'</small></label>'
+ }).join('')
+ $('bulk').showModal()
+}
+$('saveBulk').onclick=async()=>{
+ if(!isAdmin||signupState.pending)return
+ const changes=Object.fromEntries([...$('checks').querySelectorAll('input')].filter(el=>el.checked!==el.defaultChecked).map(el=>[el.value,el.checked?true:null]))
+ if(!Object.keys(changes).length){$('bulk').close();return}
+ $('saveBulk').disabled=true
+ if(await syncSignup(changes))$('bulk').close()
+ else $('bulkError').textContent='Изменения не сохранены. Повтори попытку.'
+ $('saveBulk').disabled=false
+}
+$('divide').onclick=async()=>{
+ if(!isAdmin||!await syncSignup()||!isAdmin)return
+ const indexes=data.players.map((p,i)=>signupState.answers.get(p.name)?.yes?i:-1).filter(i=>i>=0)
+ if(indexes.length<2)return
+ document.querySelectorAll('.attendance-check').forEach(el=>el.checked=indexes.includes(+el.value))
+ $('matchDate').value=signupState.day
+ updateAttendanceCount();$('autoTeams').click()
+}
+setInterval(()=>{if(!document.hidden&&$('signup').classList.contains('active')&&!$('bulk').open)syncSignup()},15000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSignup()})
+function courtOrder(indexes){
+ let players=indexes.map(i=>data.players[i]),setters=players.filter(p=>p.setter).slice(0,2)
+ let rest=players.filter(p=>!setters.includes(p))
+ let slots=Array(6).fill(null)
+ if(setters[0])slots[1]=setters[0]
+ if(setters[1])slots[4]=setters[1]
+ for(const n of [3,0,2,5,4,1])if(!slots[n]&&rest.length)slots[n]=rest.shift()
+ return {slots,rest}
+}
+function renderShareBoard(){
+ if(!generatedTeams||!isAdmin)return
+ const all=[...generatedTeams.red,...generatedTeams.blue].map(i=>data.players[i])
+ function name(p){
+ if(!p)return ''
+ const [first,last]=p.name.trim().split(/\s+/)
+ if(!last||all.filter(q=>q.name.split(' ')[0]===first).length===1)return esc(first)
+ return esc(all.some(q=>q!==p&&q.name.startsWith(first+' '+last[0]))?p.name:first+' '+last[0]+'.')
+ }
+ const red=courtOrder(generatedTeams.red),blue=courtOrder(generatedTeams.blue)
+ function half(team,order,color){return '<div class="half '+color+'">'+order.map(i=>'<div class="spot">'+(team.slots[i]?'<span>'+name(team.slots[i])+'</span>':'')+'</div>').join('')+'</div>'}
+ function bench(team,label){return team.rest.length?'<p>'+label+' · Замены: '+team.rest.map(name).join(', ')+'</p>':''}
+ $('shareBoardContent').innerHTML='<div class="field"><b>Синие</b>'+half(blue,[0,5,4,1,2,3],'azure')+'<div class="net"></div>'+half(red,[3,2,1,4,5,0],'coral')+'<b>Красные</b></div>'+bench(blue,'Синие')+bench(red,'Красные')
+ $('shareBoardDate').textContent=$('matchDate').value?new Date($('matchDate').value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''
+}
+
+start();
 </script>
 </body>
 </html>
