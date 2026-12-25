@@ -442,6 +442,9 @@ body:has(#rivalries.active,#matches.active) main>.stats{display:none}
 .duelTable th,.duelTable td{padding:7px 3px 11px;font-size:14px}.duelTable th{font-size:12px;padding-block:12px}
 .duelTable .athlete{font-size:16px;font-weight:bold}.rate{max-width:55px}.duelTable h4{margin:14px}
 }
+.skill-radar{display:block;width:100%;max-width:440px;margin:12px auto;background:#131f32;border-radius:14px}
+.player-top .rating{background:#131f32;border:none;width:60px;font-size:18px;font-variant-numeric:tabular-nums}
+.player-identity{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -684,7 +687,7 @@ function avg(p){
 }
 
 function ratingColor(n){
- return n>=8?"#008366":n>=6?"#245bc4":n>=4?"#b26200":"#cb344b";
+ return n>=8?"#55e58c":n>=6?"#ffd94a":n>=4?"#ff963c":"#ff6269";
 }
 
 function validRating(v){
@@ -835,6 +838,25 @@ function genderHTML(gender){
  return '<span class="gender-badge gender-none">—</span>';
 }
 
+function skillRadar(p,skills){
+ const values=skills.map(([,key])=>validRating(p[key])?Number(p[key]):null);
+ const coords=([a,b,c,d])=>[[160,124-8*a],[160+8*b,124],[160,124+8*c],[160-8*d,124]];
+ const points=coords(values);
+ const color=ratingColor(playerAverage(p));
+ const labels=[[160,25],[280,119],[160,233],[40,119]];
+ const desc=skills.map(([label],i)=>label+' '+(values[i]??'нет оценки')).join(', ');
+ return `<svg class="skill-radar" viewBox="0 0 320 248" role="img" aria-label="${desc}. Шкала от 0 до 10" style="color:${color}">
+ <g stroke="#364967" fill="none">
+ ${[10,8,6,4,2].map(n=>`<circle cx="160" cy="124" r="${8*n}" fill="${n%4?'#192c45':'#132339'}"/>`).join('')}
+ ${[10,8,6,4,2].map(n=>`<polygon points="${coords([n,n,n,n]).join(' ')}"/>`).join('')}
+ <path d="M80 124H240M160 44V204" stroke="#7186a1"/></g>
+ ${values.includes(null)?'':`<polygon points="${points.join(' ')}" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-linejoin="round" stroke-width="2.8"/>`}
+ ${points.map(([x,y],i)=>values[i]==null?'':`<circle cx="${x}" cy="${y}" r="3.6" fill="white" stroke="currentColor" stroke-width="2"/>`).join('')}
+ <g fill="#e1ebfa" text-anchor="middle" font-size="15" font-weight="700">
+ ${labels.map(([x,y],i)=>`<text x="${x}" y="${y}">${skills[i][0]}<tspan fill="currentColor" font-size="19" ${i%2?`x="${x}" dy="23"`:'dx="6"'}>${values[i]??'—'}</tspan></text>`).join('')}
+ </g></svg>`;
+}
+
 function renderPlayers(){
  const grid=$("playerGrid");
  const query=$("searchPlayers").value.trim().toLowerCase();
@@ -870,17 +892,10 @@ function renderPlayers(){
        ${isAdmin?`<div class="player-rank">Место в рейтинге: #${index+1}</div>`:""}
       </div>
      </div>
-     ${isAdmin?`<div class="rating" style="color:${ratingColor(Number(avg(p)))}">${avg(p)}</div>`:""}
+     ${isAdmin?`<div class="rating" style="color:${ratingColor(playerAverage(p))}">${playerAverage(p).toFixed(2).replace(".",",")}</div>`:""}
     </div>
 
-    ${isAdmin?skills.map(([label,key])=>`
-     <div class="skill">
-      <div class="skill-row">
-       <span>${label}</span><strong>${Number(p[key])}/10</strong>
-      </div>
-      <div class="track"><div class="fill" style="width:${Number(p[key])*10}%"></div></div>
-     </div>
-    `).join(""):""}
+    ${isAdmin?skillRadar(p,skills):""}
 
     <details class="player-history">
      <summary>Игр · ${stats.played}</summary>
