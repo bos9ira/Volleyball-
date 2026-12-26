@@ -2202,7 +2202,7 @@ function drawSignup(){
  if(!players.some(p=>p.name===st.selected)||!isAdmin&&a.has(st.selected)&&!a.get(st.selected).mine)st.selected=mine?.name||null
  const chosen=players.find(p=>p.name===st.selected)
  const v=a.get(st.selected)
- if(st.day)$('gameTitle').textContent='Четверг, '+new Date(st.day+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
+ if(st.day)$('gameTitle').textContent=new Date(st.day+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())
  $('count').innerHTML=icon('users')+'Придут '+groups[0].length+' из '+players.length
  $('total').textContent='Ответили '+(players.length-groups[2].length)+' из '+players.length
  $('choose').innerHTML=(chosen?mini(chosen):icon('user')+(groups[2].length?'Выбери своё имя':'Все ответили'))+icon('down')
